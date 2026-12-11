@@ -1,0 +1,1263 @@
+/* Event History page (Contact List -> Event History) — mirrors the
+   structure/scale of NominationList.css under the eventHistoryPage__ /
+   eventHistoryForm__ prefixes, so this page matches the existing admin
+   list pages exactly. Pagination is intentionally not used here (the
+   page loads a single contact's full timeline in one request). */
+
+.eventHistoryPage__page {
+  min-height: 100vh;
+  background-color: #f7f7f9;
+}
+
+.eventHistoryPage__mainArea {
+  margin-left: 240px;
+  min-height: 100vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.eventHistoryPage__content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 36px 50px 36px;
+}
+
+.eventHistoryPage__topRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eventHistoryPage__pageTitle {
+  color: #1b2a4e;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.eventHistoryPage__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #9a9ca8;
+}
+
+.eventHistoryPage__breadcrumbLink {
+  cursor: pointer;
+}
+
+.eventHistoryPage__breadcrumbLink:hover {
+  color: #1b2a4e;
+}
+
+.eventHistoryPage__breadcrumbActive {
+  color: var(--admin-accent);
+}
+
+.eventHistoryPage__headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eventHistoryPage__backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #3a3d4d;
+  border: 1px solid #e2e5eb;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__backButton:hover {
+  background-color: #f8fafc;
+  border-color: #d7dae1;
+}
+
+.eventHistoryPage__createButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--admin-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__createButton:hover {
+  background-color: var(--admin-accent-strong);
+  transform: translateY(-1px);
+}
+
+/* ===== Inline Add/Edit form card (no modal) ===== */
+
+.eventHistoryForm__card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.eventHistoryForm__title {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1b2a4e;
+}
+
+.eventHistoryForm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.eventHistoryForm__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.eventHistoryForm__fieldFull {
+  grid-column: 1 / -1;
+}
+
+.eventHistoryForm__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6b7080;
+}
+
+.eventHistoryForm__select {
+  padding: 10px 14px;
+  border: 1px solid #e2e5eb;
+  background-color: #ffffff;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #1b2a4e;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.eventHistoryForm__textarea {
+  padding: 10px 14px;
+  border: 1px solid #e2e5eb;
+  background-color: #ffffff;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #1b2a4e;
+  outline: none;
+  width: 100%;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.eventHistoryForm__select:focus,
+.eventHistoryForm__textarea:focus {
+  border-color: var(--admin-accent);
+}
+
+.eventHistoryForm__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.eventHistoryForm__cancelButton {
+  background-color: #ffffff;
+  color: #3a3d4d;
+  border: 1px solid #e2e5eb;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eventHistoryForm__cancelButton:hover {
+  background-color: #f8fafc;
+}
+
+.eventHistoryForm__saveButton {
+  background-color: var(--admin-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.eventHistoryForm__saveButton:hover {
+  background-color: var(--admin-accent-strong);
+}
+
+.eventHistoryForm__saveButton:disabled,
+.eventHistoryForm__cancelButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Table card ===== */
+
+.eventHistoryPage__tableCard {
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.eventHistoryPage__tableWrapper {
+  width: 100%;
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px; /* extra room for the open Action menu is added by useActionMenuRoom */
+  box-sizing: border-box;
+}
+
+.eventHistoryPage__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.eventHistoryPage__table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9a9ca8;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef0f2;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__thContent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.eventHistoryPage__sortIcon {
+  font-size: 10px;
+  color: #c4c6d2;
+  display: inline-flex;
+  align-items: center;
+}
+
+.eventHistoryPage__table tbody td {
+  padding: 16px 14px;
+  font-size: 14px;
+  color: #3a3d4d;
+  border-bottom: 1px solid #f2f3f6;
+  text-align: left;
+}
+
+.eventHistoryPage__table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.eventHistoryPage__eventCell {
+  font-weight: 600;
+  color: #1b2a4e;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__notesCell {
+  max-width: 320px;
+  white-space: normal;
+  word-break: break-word;
+  color: #6b7080;
+}
+
+.eventHistoryPage__stateCell {
+  text-align: center;
+  padding: 48px 16px;
+  border-bottom: none;
+}
+
+.eventHistoryPage__stateWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.eventHistoryPage__stateText {
+  font-size: 14px;
+  font-weight: 500;
+  color: #8b91a3;
+  margin: 0;
+}
+
+/* ===== Status badges ===== */
+
+.eventHistoryPage__eventBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__statusBadge {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  background-color: #f2f3f6;
+  color: #6b7080;
+}
+
+.eventHistoryPage__status--Invited {
+  background-color: #eef4ff;
+  color: #2952cc;
+}
+
+.eventHistoryPage__status--Confirmed {
+  background-color: #fff6e0;
+  color: #96720c;
+}
+
+.eventHistoryPage__status--Attended {
+  background-color: #e3f7e8;
+  color: #1e8a3c;
+}
+
+.eventHistoryPage__status--NotAttended {
+  background-color: #fdeaea;
+  color: #c92a2a;
+}
+
+.eventHistoryPage__status--Cancelled {
+  background-color: #f2f3f6;
+  color: #6b7080;
+}
+
+/* ===== Action Dropdown (eventHistoryAction__ prefix) — same as the other list pages ===== */
+
+.eventHistoryAction__wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.eventHistoryAction__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #3a3d4d;
+  border: 1px solid #e2e5eb;
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.eventHistoryAction__button:hover {
+  background-color: #f8fafc;
+  border-color: #d7dae1;
+}
+
+.eventHistoryAction__icon {
+  font-size: 11px;
+  color: #9a9ca8;
+}
+
+.eventHistoryAction__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  min-width: 140px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 99999;
+}
+
+.eventHistoryAction__menuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.eventHistoryAction__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 9px 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #3a3d4d;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.eventHistoryAction__item:hover {
+  background-color: #f8fafc;
+}
+
+@media (max-width: 1023px) {
+  .eventHistoryPage__mainArea {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1200px) {
+  .eventHistoryPage__content {
+    padding: 24px 24px 40px 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .eventHistoryPage__pageTitle {
+    font-size: 22px;
+  }
+
+  .eventHistoryPage__tableCard,
+  .eventHistoryForm__card {
+    padding: 20px;
+  }
+
+  .eventHistoryPage__table thead th,
+  .eventHistoryPage__table tbody td {
+    padding: 12px 12px;
+  }
+
+  .eventHistoryForm__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .eventHistoryPage__content {
+    padding: 22px 18px 40px 18px;
+  }
+
+  .eventHistoryPage__pageTitle {
+    font-size: 19px;
+  }
+
+  .eventHistoryPage__breadcrumb {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  .eventHistoryPage__tableCard,
+  .eventHistoryForm__card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .eventHistoryPage__table thead th {
+    font-size: 11px;
+    padding: 10px 10px;
+  }
+
+  .eventHistoryPage__table tbody td {
+    font-size: 13px;
+    padding: 11px 10px;
+  }
+
+  .eventHistoryPage__topRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eventHistoryPage__headerActions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eventHistoryPage__backButton,
+  .eventHistoryPage__createButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .eventHistoryForm__actions {
+    flex-direction: column-reverse;
+  }
+
+  .eventHistoryForm__saveButton,
+  .eventHistoryForm__cancelButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .eventHistoryPage__content {
+    padding: 18px 14px 32px 14px;
+  }
+
+  .eventHistoryPage__tableCard,
+  .eventHistoryForm__card {
+    padding: 14px;
+  }
+}
+
+/* ================= TABLE CONTROLS (rows-per-page + event filter) =================
+   Same look as .contactPage__rowsSelect / .contactPage__filterSelect on
+   the Contact List page. */
+.eventHistoryPage__tableControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.eventHistoryPage__searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f2f3f6;
+  border-radius: 8px;
+  padding: 10px 16px;
+  width: 260px;
+}
+
+.eventHistoryPage__searchBox svg {
+  color: #9a9ca8;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.eventHistoryPage__searchInput {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  color: #1b2a4e;
+  width: 100%;
+}
+
+.eventHistoryPage__searchInput::placeholder {
+  color: #a7abbd;
+}
+
+.eventHistoryPage__rowsSelect,
+.eventHistoryPage__filterSelect {
+  padding: 10px 14px;
+  border: none;
+  background-color: #f2f3f6;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: #1b2a4e;
+  outline: none;
+  cursor: pointer;
+}
+
+.eventHistoryPage__rowsSelect {
+  min-width: 90px;
+}
+
+.eventHistoryPage__filterSelect {
+  min-width: 190px;
+  max-width: 240px;
+}
+
+.eventHistoryPage__contactCell {
+  font-weight: 600;
+  color: #1b2a4e;
+}
+
+@media (max-width: 767px) {
+  .eventHistoryPage__tableControls {
+    row-gap: 12px;
+  }
+
+  .eventHistoryPage__rowsSelect {
+    flex: 0 1 140px;
+  }
+
+  .eventHistoryPage__searchBox {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .eventHistoryPage__filterSelect {
+    flex: 1 1 200px;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .eventHistoryPage__tableControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eventHistoryPage__rowsSelect,
+  .eventHistoryPage__searchBox,
+  .eventHistoryPage__filterSelect {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+
+/* ===== One row per person: all events side by side ===== */
+
+.eventHistoryPage__eventList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 170px;
+}
+
+.eventHistoryPage__moreBtn {
+  border: 1px dashed #b8c2d6;
+  background: #fff;
+  color: #4a5b7d;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__moreBtn:hover {
+  background: #f2f5fb;
+}
+
+.eventHistoryPage__statusSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  white-space: nowrap;
+}
+
+/* Status summary text: green = Attended, red = Not Attended */
+.eventHistoryPage__statusCount {
+  font-weight: 700;
+}
+
+.eventHistoryPage__statusCount--Attended {
+  color: #1e8a3c;
+}
+
+.eventHistoryPage__statusCount--NotAttended {
+  color: #c92a2a;
+}
+
+.eventHistoryPage__stackedCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eventHistoryPage__notesOneLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+}
+
+.eventHistoryPage__notesText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__notesMore {
+  flex: 0 0 auto;
+  background: #f2f3f6;
+  color: #6b7080;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.eventHistoryPage__sourceTag {
+  flex: 0 0 auto;
+  background: #eef1f8;
+  color: #5b6b8c;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===== Colour legend: what green / red badges mean ===== */
+.eventHistoryPage__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 4px 0 14px;
+  font-size: 13px;
+  color: #4a4f63;
+}
+
+.eventHistoryPage__legendTitle {
+  font-weight: 600;
+  color: #1f2a4d;
+}
+
+.eventHistoryPage__legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.eventHistoryPage__legendDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.eventHistoryPage__legendDot--attended {
+  background-color: #1e8a3c;
+}
+
+.eventHistoryPage__legendDot--notAttended {
+  background-color: #c92a2a;
+}
+
+
+/* ===== Attendance summary cards (Total / Attended / Not Attended) ===== */
+.eventHistoryPage__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0 16px;
+}
+
+.eventHistoryPage__statCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #e3e4ea;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.eventHistoryPage__statCard--attended {
+  background: #f2faf4;
+  border-color: #cfe9d6;
+}
+
+.eventHistoryPage__statCard--notAttended {
+  background: #fdf3f3;
+  border-color: #f2d0d0;
+}
+
+.eventHistoryPage__statIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.eventHistoryPage__statIcon--total {
+  background: #eef2fb;
+  color: var(--admin-accent);
+}
+
+.eventHistoryPage__statIcon--attended {
+  background: #dff3e5;
+  color: #2e9e4f;
+}
+
+.eventHistoryPage__statIcon--notAttended {
+  background: #fbe1e1;
+  color: #d03b3b;
+}
+
+.eventHistoryPage__statValue {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #1b2a4e;
+}
+
+.eventHistoryPage__statLabel {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.eventHistoryAction__itemAttend {
+  color: #2e9e4f;
+  font-weight: 600;
+}
+
+.eventHistoryAction__itemNotAttend {
+  color: #c92a2a;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .eventHistoryPage__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== Export Excel button ===== */
+.eventHistoryPage__exportButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--admin-accent);
+  border: 1px solid var(--admin-accent);
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__exportButton:hover:not(:disabled) {
+  background-color: #f2f6ff;
+  transform: translateY(-1px);
+}
+
+.eventHistoryPage__exportButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.eventHistoryPage__exportIcon {
+  flex-shrink: 0;
+}
+
+.eventHistoryPage__exportIcon--spinning {
+  flex-shrink: 0;
+  animation: eventHistoryPage__spin 0.8s linear infinite;
+}
+
+@keyframes eventHistoryPage__spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .eventHistoryPage__exportButton {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+
+/* ===== Status filter + clickable summary cards ===== */
+.eventHistoryPage__statusSelect {
+  min-width: 160px;
+}
+
+.eventHistoryPage__clearFilters {
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--admin-accent);
+  cursor: pointer;
+}
+
+.eventHistoryPage__clearFilters:hover {
+  text-decoration: underline;
+}
+
+button.eventHistoryPage__statCard {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+button.eventHistoryPage__statCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.eventHistoryPage__statCard--active {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 2px var(--admin-focus-ring);
+}
+
+
+/* =====================================================================
+   MOBILE RESPONSIVE FIXES (Event History)
+   1) Filter controls: the 767px rules used `flex: 1 1 220px`, which in the
+      480px column layout turned flex-basis into HEIGHT (huge boxes).
+   2) Table: on phones each row becomes a card (no hidden columns /
+      sideways scrolling). Cells get their label from data-label
+      (added in CommonTable).
+   3) Summary cards fit in one compact row.
+   ===================================================================== */
+
+@media (max-width: 480px) {
+  .eventHistoryPage__tableControls {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .eventHistoryPage__tableControls > * {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .eventHistoryPage__rowsSelect,
+  .eventHistoryPage__filterSelect {
+    min-height: 44px;
+  }
+
+  .eventHistoryPage__clearFilters {
+    align-self: flex-start;
+    width: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .eventHistoryPage__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .eventHistoryPage__statCard {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    padding: 10px 6px;
+  }
+
+  button.eventHistoryPage__statCard {
+    text-align: center;
+  }
+
+  .eventHistoryPage__statIcon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 8px;
+  }
+
+  .eventHistoryPage__statValue {
+    font-size: 18px;
+  }
+
+  .eventHistoryPage__statLabel {
+    font-size: 11px;
+  }
+
+  .eventHistoryPage__legend {
+    font-size: 12px;
+    gap: 6px 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* wrapper: no sideways scroll, so the Action menu is never clipped */
+  div.appCard .eventHistoryPage__tableWrapper {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .appCard .eventHistoryPage__table,
+  .appCard .eventHistoryPage__table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .appCard .eventHistoryPage__table thead {
+    display: none;
+  }
+
+  /* each row = one card */
+  .appCard .eventHistoryPage__table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(27, 42, 78, 0.04);
+  }
+
+  .appCard .eventHistoryPage__table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .appCard .eventHistoryPage__table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 6px 0;
+    border-bottom: none;
+    font-size: 13.5px;
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .appCard .eventHistoryPage__table tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #9a9ca8;
+  }
+
+  /* order + width of each field inside the card */
+  .appCard .eventHistoryPage__table tbody td:nth-child(1) { order: 1; grid-column: 1 / -1; }  /* Contact */
+  .appCard .eventHistoryPage__table tbody td:nth-child(2) { order: 2; }                        /* WhatsApp */
+  .appCard .eventHistoryPage__table tbody td:nth-child(6) { order: 3; }                        /* Added On */
+  .appCard .eventHistoryPage__table tbody td:nth-child(3) { order: 4; grid-column: 1 / -1; }  /* Edition */
+  .appCard .eventHistoryPage__table tbody td:nth-child(4) { order: 5; grid-column: 1 / -1; }  /* Status */
+  .appCard .eventHistoryPage__table tbody td:nth-child(5) { order: 6; grid-column: 1 / -1; }  /* Notes */
+  .appCard .eventHistoryPage__table tbody td:nth-child(7) { order: 7; grid-column: 1 / -1; }  /* Actions */
+
+  /* contact = card title, no label */
+  .appCard .eventHistoryPage__table tbody td:nth-child(1)::before {
+    display: none;
+  }
+
+  .appCard .eventHistoryPage__table tbody td:nth-child(1) {
+    font-size: 15px;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #f2f3f6;
+  }
+
+  .appCard .eventHistoryPage__table tbody td.eventHistoryPage__eventCell {
+    white-space: normal;
+  }
+
+  .appCard .eventHistoryPage__eventList {
+    min-width: 0;
+  }
+
+  .appCard .eventHistoryPage__table tbody td.eventHistoryPage__notesCell {
+    max-width: none;
+  }
+
+  .eventHistoryPage__notesOneLine {
+    max-width: 100%;
+  }
+
+  .eventHistoryPage__statusSummary {
+    white-space: normal;
+  }
+
+  /* Actions: full-width button, menu opens below at full width */
+  .appCard .eventHistoryPage__table tbody td:nth-child(7) {
+    padding-top: 10px;
+    margin-top: 4px;
+    border-top: 1px solid #f2f3f6;
+  }
+
+  .eventHistoryAction__wrapper {
+    display: block;
+    width: 100%;
+  }
+
+  .eventHistoryAction__button {
+    width: 100%;
+    height: 42px;
+    justify-content: center;
+  }
+
+  .eventHistoryAction__menu {
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .eventHistoryAction__item {
+    white-space: normal;
+    padding: 11px 12px;
+  }
+
+  /* loading / error / empty row: keep it a plain centred block */
+  .appCard .eventHistoryPage__table tbody tr:has(> td:only-child) {
+    display: block;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* Mobile card layout: Actions is a normal full-width block, not frozen. */
+@media (max-width: 767px) {
+  .appCard .eventHistoryPage__table tbody td.appActionCol,
+  .appCard .eventHistoryPage__table thead th.appActionCol {
+    position: static !important;
+    box-shadow: none;
+    background: transparent;
+  }
+}
+
+
+/* ===== Category / Qty / Reference columns + filter highlight ===== */
+
+.eventHistoryPage__categoryTag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f2f3f6;
+  color: #3a3d4d;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.eventHistoryPage__qty {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #1b2a4e;
+}
+
+.eventHistoryPage__qtyType {
+  font-size: 11px;
+  font-weight: 400;
+  color: #8a8fa3;
+}
+
+.eventHistoryPage__referenceCell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 240px;
+  white-space: normal;
+}
+
+.eventHistoryPage__referenceChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f2f3f6;
+  color: #3a3d4d;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The value that matches the active Category / Reference filter. */
+.eventHistoryPage__categoryTag.eventHistoryPage__hit,
+.eventHistoryPage__referenceChip.eventHistoryPage__hit {
+  background: #fff3c4;
+  color: #8a5a00;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px #f5b800;
+}
+
+/* ===== Two stat boxes (Total Bookings / Person wise) ===== */
+.eventHistoryPage__statsBox {
+  margin: 0 0 4px;
+}
+
+.eventHistoryPage__statsTitle {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #4a5b7d;
+}
+
+/* ===== Reference per edition ===== */
+.eventHistoryPage__referenceByEdition {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 260px;
+  white-space: normal;
+}
+
+.eventHistoryPage__referenceLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.eventHistoryPage__referenceEdition {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #6b7390;
+  white-space: nowrap;
+}

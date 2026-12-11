@@ -1,0 +1,316 @@
+.dupTab,
+.dupTab * {
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.dupTab__hint {
+  margin: 4px 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff7e6;
+  color: #8a5a00;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dupTab__controls {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.dupTab__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  max-width: 100%;
+  padding: 0 14px;
+  height: 42px;
+  border: 1px solid #e6e8ef;
+  border-radius: 10px;
+  color: #8b91a3;
+  background: #fff;
+}
+
+.dupTab__search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: #1e2432;
+}
+
+.dupTab__tableWrap {
+  overflow-x: auto;
+  min-height: 220px;
+}
+
+.dupTab__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #1e2432;
+}
+
+.dupTab__table th {
+  text-align: left;
+  padding: 12px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #6b7185;
+  border-bottom: 1px solid #e6e8ef;
+  white-space: nowrap;
+}
+
+.dupTab__table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #f0f1f5;
+  vertical-align: middle;
+}
+
+.dupTab__name {
+  font-weight: 600;
+}
+
+.dupTab__state {
+  text-align: center;
+  padding: 48px 10px !important;
+  color: #8b91a3;
+}
+
+.dupTab__state--error {
+  color: #e5484d;
+}
+
+.dupTab__badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e6f6ec;
+  color: #1f8a4c;
+}
+
+.dupTab__badge--pending {
+  background: #fff3dc;
+  color: #b7791f;
+}
+
+.dupTab__badge--rejected {
+  background: #fde8e9;
+  color: #d23b40;
+}
+
+.dupTab__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dupTab__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dupTab__btn--fix {
+  background: var(--admin-accent, #4f8fd6);
+  color: #fff;
+}
+
+.dupTab__btn--ignore {
+  background: #fff;
+  color: #d23b40;
+  border-color: #f3c4c6;
+}
+
+.dupTab__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #6b7185;
+}
+
+.dupTab__pager {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dupTab__pager button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e8ef;
+  background: #fff;
+  cursor: pointer;
+}
+
+.dupTab__pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dupTab__check { width: 36px; }
+.dupTab__check input { width: 16px; height: 16px; cursor: pointer; }
+.dupTab__times { color: #b7791f; font-weight: 600; font-size: 12px; }
+
+.dupTab__bulkBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #eaf0ff;
+  font-size: 13px;
+  color: #1e2432;
+}
+
+.dupTab__linkBtn {
+  margin-left: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--admin-accent, #4f8fd6);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dupTab__btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+
+/* ===== Row "Action" dropdown (same look as Contact List) ===== */
+.dupTab__actionCol {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.dupTab__table th:last-child {
+  text-align: right;
+}
+
+.dupAction__wrapper {
+  display: inline-block;
+}
+
+.dupAction__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  background: #ffffff;
+  color: #3a3d4d;
+  border: 1px solid #e2e5eb;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dupAction__button:hover,
+.dupAction__button--open {
+  background: #f8fafc;
+  border-color: #cfd4de;
+}
+
+.dupAction__icon {
+  font-size: 11px;
+  color: #9a9ca8;
+  transition: transform 0.18s ease;
+}
+
+.dupAction__button--open .dupAction__icon {
+  transform: rotate(180deg);
+}
+
+.dupAction__menu {
+  position: fixed;
+  width: 172px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #eef0f4;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  z-index: 99999;
+}
+
+.dupAction__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dupAction__item svg {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.dupAction__item--fix {
+  color: var(--admin-accent, #4f8fd6);
+}
+
+.dupAction__item--fix:hover {
+  background: #eef5fd;
+}
+
+.dupAction__item--ignore {
+  color: #d63a3a;
+}
+
+.dupAction__item--ignore:hover {
+  background: #fdecec;
+}
+
+/* Actions column frozen on the right edge while the table scrolls. */
+.dupTab__table th.dupTab__actionCol,
+.dupTab__table td.dupTab__actionCol {
+  position: sticky;
+  right: 0;
+  background: #ffffff;
+  box-shadow: -8px 0 10px -8px rgba(0, 0, 0, 0.14);
+}
+
+.dupTab__table th.dupTab__actionCol {
+  z-index: 4;
+}
+
+.dupTab__table td.dupTab__actionCol {
+  z-index: 2;
+}
+
+.dupTab__table tbody tr:hover td.dupTab__actionCol {
+  background-color: #fafbfd;
+}

@@ -1,0 +1,273 @@
+.pass {
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Sunset + city-lights artwork stretched over the whole page; the colour
+     under it is the image's own top colour so it never shows a seam. */
+  background: #10172a url("../images/ticket-bg.png") center / 100% 100% no-repeat;
+  /* room under the last block so the city lights stay visible */
+  padding-bottom: 170px;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+.pass__state { margin: 40vh 0 0; color: #cfd2ff; }
+.pass__state--error { color: #ff9aa8; }
+
+.pass__icon { color: #ec2f86; flex-shrink: 0; }
+/* on the white ticket use the Parv logo's maroon */
+.pass__ticket .pass__icon { color: #8b0609; }
+.pass__ticket .pass__chip:not(.pass__chip--grey) { background: #efefef; color: #333; }
+.pass__ticket .pass__chipIcon { color: #8b0609; }
+
+/* ---------- the ticket: two halves joined at the dashed tear line ---------- */
+.pass__ticket {
+  width: 100%;
+  max-width: 364px;
+  color: #16193a;
+  filter: drop-shadow(0 18px 30px rgba(5, 7, 30, 0.45));
+}
+
+/* Each half has its own quarter-circle notches (outer corners + the two
+   notches at the tear line), so the notches show the page background. */
+.pass__top,
+.pass__bottom {
+  --r-tl: 30px;
+  --r-tr: 30px;
+  --r-bl: 24px;
+  --r-br: 24px;
+  position: relative;
+  box-sizing: border-box;
+  background: #fff;
+  text-align: center;
+  -webkit-mask:
+    radial-gradient(circle var(--r-tl) at 0 0, transparent 98%, #000) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-tr) at 100% 0, transparent 98%, #000) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-bl) at 0 100%, transparent 98%, #000) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-br) at 100% 100%, transparent 98%, #000) bottom right / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--r-tl) at 0 0, transparent 98%, #000) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-tr) at 100% 0, transparent 98%, #000) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-bl) at 0 100%, transparent 98%, #000) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--r-br) at 100% 100%, transparent 98%, #000) bottom right / 51% 51% no-repeat;
+}
+
+.pass__top { padding: 26px 24px 34px; }
+
+.pass__bottom {
+  --r-tl: 24px;
+  --r-tr: 24px;
+  --r-bl: 30px;
+  --r-br: 30px;
+  margin-top: -1px; /* no hairline gap between the two halves */
+  padding: 12px 24px 28px;
+}
+
+.pass__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fdeaf3;
+  color: #e6287a;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.pass__chipIcon { font-size: 10px; }
+
+/* grey section labels ("IN ASSOCIATION WITH" / "SUPPORTED BY") */
+.pass__chip--grey { background: #efefef; color: #333; font-size: 9px; letter-spacing: 0.6px; }
+.pass__chip--block { margin-top: 16px; }
+.pass__chip--supported { margin-top: 24px; }
+.pass__partners { display: block; width: 100%; height: auto; margin: 12px auto 0; }
+
+.pass__logo { display: block; width: 108px; height: auto; margin: 8px auto 2px; }
+.pass__title { margin: 2px 0 4px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.pass__srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.pass__sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #222;
+}
+
+.pass__tear {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 0;
+  border-top: 3px dashed #16193a;
+}
+
+/* ---------- guest details ---------- */
+.pass__rows { margin: 0; text-align: left; }
+.pass__rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+.pass__rows > div:last-child { border-bottom: 0; }
+.pass__rows dt { display: flex; align-items: center; gap: 10px; color: #5b5f73; }
+.pass__rows dd { margin: 0; font-weight: 600; text-align: right; word-break: break-word; }
+
+/* "Invited By": label stays on the left, the names wrap on the right so a long
+   list (3, 4, 5 ... names) never gets cut off or pushes the layout. */
+.pass__rows > .pass__row--refs { align-items: flex-start; }
+.pass__rows > .pass__row--refs dt { flex-shrink: 0; padding-top: 3px; }
+.pass__rows > .pass__row--refs dd { min-width: 0; max-width: 68%; }
+.pass__refs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.pass__refChip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f6e3e3;
+  color: #8b0609;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---------- QR ---------- */
+.pass__qrBox {
+  margin: 14px auto 12px;
+  width: 194px;
+  padding: 12px;
+  border: 1.5px solid #8b0609;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+.pass__qr { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.pass__qr--off { opacity: 0.3; filter: grayscale(1); }
+
+.pass__codeLabel { margin: 0; font-size: 10px; font-weight: 500; letter-spacing: 1px; color: #444; }
+.pass__code {
+  display: inline-block;
+  margin: 8px 0 10px;
+  padding: 6px 30px;
+  border: 1.5px dashed #8b0609;
+  border-radius: 999px;
+  color: #8b0609;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.pass__badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: #123d33;
+  color: #4be3a4;
+  font-size: 12px;
+  font-weight: 500;
+}
+.pass__badgeIcon { font-size: 11px; }
+.pass__badge--bad { background: #4a1620; color: #ff9aa8; }
+
+/* ---------- under the ticket ---------- */
+.pass__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  max-width: 364px;
+  box-sizing: border-box;
+  margin: 18px 0 16px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #ffffff;
+}
+.pass__note span { flex: 1; text-align: center; }
+.pass__noteIcon { flex-shrink: 0; margin-top: 3px; color: #e9eaff; }
+
+.pass__help {
+  width: 100%;
+  max-width: 364px;
+  margin-top: 16px;
+  background: rgba(16, 20, 48, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.pass__helpHead {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font: 600 13px "Poppins", sans-serif;
+  cursor: pointer;
+}
+.pass__helpTitle { display: flex; align-items: center; gap: 9px; }
+.pass__helpBody { padding: 6px 16px 14px; font-size: 12px; border-top: 1px solid #2a2f63; }
+.pass__helpBody p { display: flex; align-items: flex-start; gap: 10px; margin: 9px 0; }
+.pass__helpBody p a{
+  text-decoration: underline;
+}
+.pass__helpBody .pass__icon { margin-top: 2px; }
+.pass__helpBody a { color: #6aa8ff; }
+
+.pass__actions { display: flex; gap: 12px; width: 100%; max-width: 364px; margin-top: 12px; }
+.pass__btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 0;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font: 600 13px "Poppins", sans-serif;
+  cursor: pointer;
+}
+.pass__btn--dark { background: #2b2f4f; }
+.pass__btn--pink { background: #ec4899; box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35); }
+
+/* ---------- Save / Print: just the pass, on white paper ---------- */
+@media print {
+  .pass { background: #fff; min-height: 0; padding-bottom: 24px; }
+  .pass__ticket { filter: none; }
+  .pass__note, .pass__help, .pass__actions { display: none; }
+}
+
+/* ---------- embedded in admin "View Booking" (not a full page) ---------- */
+.pass--embedded {
+  min-height: 0;
+  padding: 24px 16px;
+  background: linear-gradient(180deg, #14173d 0%, #1f2457 55%, #3a2a5c 100%);
+  border-radius: 16px;
+}
+.pass--embedded .pass__state { margin: 20px 0; }
+.pass--embedded a.pass__btn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }

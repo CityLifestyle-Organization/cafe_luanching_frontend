@@ -1,0 +1,478 @@
+.dashboardPage {
+  min-height: 100vh;
+  background-color: #f4f4f7;
+  /* `overflow-x: hidden` made this wrapper a scroll container (when one
+     axis is not `visible`, the other `visible` axis silently becomes
+     `auto`), so the dashboard got its OWN vertical scrollbar next to the
+     browser's page scrollbar. `clip` still cuts off any sideways overflow
+     but does not create a scroll container — one scrollbar only, and the
+     sticky Header works like on the other pages. */
+  overflow-x: clip;
+}
+
+.mainArea {
+  margin-left: 240px;
+  min-height: 100vh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 36px 50px 36px;
+}
+
+.pageDashboardTitle {
+  color: #1b2a4e;
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.pageSubtitle {
+  color: #9a9ca8;
+  font-size: 14px;
+  margin: 0 0 22px 0;
+}
+
+.dashboardPage-topRow {
+  /* same cap as .dashboardPage-body so the Event selector lines up with
+     the right edge of the cards on wide screens */
+  max-width: 1800px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dashboardPage-eventSelectWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dashboardPage-eventSelectLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b6f80;
+  white-space: nowrap;
+}
+
+.dashboardPage-eventSelect {
+  padding: 10px 14px;
+  border: 1px solid #e9eaee;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1b2a4e;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
+  min-width: 220px;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboardPage-eventSelect:focus {
+  border-color: var(--admin-accent);
+  box-shadow: 0 0 0 4px var(--admin-focus-ring);
+}
+
+.banner {
+  display: inline-block;
+  background-color: var(--admin-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.dashboardErrorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px 0;
+}
+
+.dashboardError {
+  color: #e0331e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboardRetryBtn {
+  background: none;
+  border: 1px solid #e0331e;
+  color: #e0331e;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dashboardRetryBtn:hover {
+  background-color: #e0331e;
+  color: #ffffff;
+}
+
+/* Dashboard body */
+.dashboardPage-body {
+  /* Fills the whole content area (no empty strip on the right). The cap only
+     matters on very wide monitors, where cards would otherwise stretch too
+     long. */
+  max-width: 1800px;
+}
+
+/* ===== Active event card ===== */
+.eventInfoCard {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.eventInfoCard__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.eventInfoCard__tag {
+  background-color: #fdeceb;
+  color: #e0331e;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.eventInfoCard__title {
+  margin: 0;
+  color: #1b2a4e;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.eventInfoCard__grid {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(180px, 1.2fr) minmax(0, 2fr);
+  gap: 8px 28px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #eef0f2;
+}
+
+.eventInfoCard__item {
+  min-width: 0;
+}
+
+.eventInfoCard__item dt {
+  color: #9a9ca8;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 0 0 2px 0;
+}
+
+.eventInfoCard__item dd {
+  margin: 0;
+  color: #1b2a4e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* ===== Compact stat cards =====
+   As many ~180px+ cards per row as fit (5 across on a desktop, fewer on
+   smaller screens, 2 per row on phones); a short row stretches evenly. */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.statGrid > * {
+  min-width: 0;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Belt-and-braces alongside .card's own min-width:0 (DashboardCard.css) —
+   any direct grid child (the fullWidth wrapper included) can otherwise
+   be held to its content's min-content width by the grid, which is
+   what was pushing the whole Dashboard page wider than the viewport
+   and showing a horizontal scrollbar. */
+.cardGrid > * {
+  min-width: 0;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 36px;
+  color: #9a9ca8;
+  font-size: 13px;
+  border-top: 1px solid #e9eaef;
+}
+
+.footerLinks {
+  display: flex;
+  gap: 22px;
+}
+
+.footerLinks span {
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .mainArea {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    padding: 26px 24px 40px 24px;
+  }
+}
+
+/* Tablet: Venue + Duration side by side, long Address gets its own full row */
+@media (max-width: 900px) {
+  .eventInfoCard__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eventInfoCard__item:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phone: everything stacked */
+@media (max-width: 560px) {
+  .eventInfoCard {
+    padding: 14px 16px;
+  }
+
+  .eventInfoCard__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eventInfoCard__item:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 24px 18px 40px 18px;
+  }
+
+  .dashboardPage-topRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboardPage-eventSelectWrap {
+    width: 100%;
+  }
+
+  .dashboardPage-eventSelect {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .content {
+    padding: 18px 14px 32px 14px;
+  }
+
+  .pageDashboardTitle {
+    font-size: 22px;
+  }
+
+  .banner {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 12px 14px;
+  }
+
+  .cardGrid {
+    gap: 16px;
+  }
+}
+
+/* ===== Dashboard sections layout =====
+   12-column grid. Every row is filled completely (no empty gaps):
+     Row 1: Booking (4)          + Booking - Quantity Wise (8)
+     Row 2: Entry Report (4)     + Attendance Confirmation (8)
+     Row 3: Crew (12)
+   The order in DashboardPage.jsx is Booking, Quantity, Entry, Attendance,
+   Crew, so the pairs above sit side by side. */
+.dashSections {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dashSection--booking,
+.dashSection--entry {
+  grid-column: span 4;
+}
+
+.dashSection--quantity,
+.dashSection--attendance {
+  grid-column: span 8;
+}
+
+.dashSection--crew,
+.dashSection--run {
+  grid-column: 1 / -1;
+}
+
+/* Laptop / tablet: one section per row */
+@media (max-width: 1100px) {
+  .dashSection--booking,
+  .dashSection--entry,
+  .dashSection--quantity,
+  .dashSection--attendance,
+  .dashSection--crew,
+  .dashSection--run {
+    grid-column: 1 / -1;
+  }
+}
+
+.dashSection {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 18px 20px 20px;
+  min-width: 0;
+  /* section = column: header on top, stat cards fill the rest, so cards in
+     side-by-side sections end at the same height */
+  display: flex;
+  flex-direction: column;
+}
+
+.dashSection__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.dashSection__title {
+  margin: 0;
+  color: #1b2a4e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashSection__sub {
+  margin: 2px 0 0;
+  color: #9a9ca8;
+  font-size: 12.5px;
+}
+
+.dashSection__link {
+  flex-shrink: 0;
+  color: var(--admin-accent, #5a93c7);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashSection__link:hover {
+  text-decoration: underline;
+}
+
+.dashSection__cards {
+  flex: 1;
+  align-content: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.dashSection__cards > * {
+  min-width: 0;
+}
+
+@media (max-width: 520px) {
+  .dashSection {
+    padding: 16px 14px 16px;
+  }
+
+  .dashSection__head {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  /* 2 stat cards per row on phones; an odd last card uses the full row */
+  .dashSection__cards {
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 10px;
+  }
+
+  .dashSection__cards > .card--compact:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+
+.dashSection__empty {
+  margin: 0;
+  color: #9a9ca8;
+  font-size: 13px;
+}
