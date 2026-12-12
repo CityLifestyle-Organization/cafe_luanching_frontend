@@ -35,6 +35,7 @@ const Profile = lazy(() => import("./Pages/Profile"));
 const Admin = lazy(() => import("./Pages/Admin"));
 const ContactList = lazy(() => import("./Pages/ContactList"));
 const InviteCards = lazy(() => import("./Pages/InviteCards"));
+const InviteQrCards = lazy(() => import("./Pages/InviteQrCards"));
 const GuestCardDesign = lazy(() => import("./Pages/GuestCardDesign"));
 const MemberList = lazy(() => import("./Pages/MemberList"));
 const FormLinks = lazy(() => import("./Pages/FormLinks"));
@@ -67,6 +68,7 @@ const privateRoutes = [
   "/admin",
   "/gust-list",
   "/invite-cards",
+  "/invite-qr-cards",
   "/guest-card-design",
   "/contact-book",
   "/form-links",
@@ -207,6 +209,7 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/invite-cards" element={<InviteCards />} />
+            <Route path="/invite-qr-cards" element={<InviteQrCards />} />
             <Route path="/guest-card-design" element={<GuestCardDesign />} />
             <Route path="/ghost-list" element={<BlockList />} />
             <Route path="/run-registration" element={<RunRegistration />} />

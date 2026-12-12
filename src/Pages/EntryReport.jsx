@@ -995,6 +995,8 @@ export default function EntryReport() {
           {[
             { value: "guest", label: "Guest" },
             { value: "crew", label: "Crew" },
+            // Scans of the Invitation QR Cards (people count = radio 1-5 chosen in the app)
+            { value: "invite", label: "Invitation" },
           ].map((tab) => (
             <button
               key={tab.value}

@@ -1,0 +1,91 @@
+/* Invitation QR Cards - small extras on top of the shared Contact Book styles */
+.iqr__qrValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.iqr__error {
+  display: block;
+  margin-top: 4px;
+  max-width: 260px;
+  color: #d63a3a;
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.iqr__note {
+  margin: 0 0 12px;
+  color: #7b7e8c;
+  font-size: 13px;
+}
+.iqr__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.iqr__tab {
+  border: 1px solid #e3e5ec;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.iqr__tab--active {
+  background: #6e0a0e;
+  border-color: #6e0a0e;
+  color: #fff;
+}
+.iqr__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.iqr__search {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding: 8px 12px;
+  border: 1px solid #e3e5ec;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.iqr__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.iqr__table th,
+.iqr__table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eef0f5;
+  text-align: left;
+  vertical-align: top;
+}
+.iqr__badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #eef0f5;
+}
+.iqr__badge--sent { background: #e3f6ea; color: #17803d; }
+.iqr__badge--failed { background: #fde7e7; color: #c62828; }
+.iqr__badge--sending { background: #e5efff; color: #1d4ed8; }
+.iqr__badge--scanned { background: #fff4d6; color: #92400e; }
+.iqr__pager {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.iqr__previewImg {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 8px;
+  border: 1px solid #e3e5ec;
+}
