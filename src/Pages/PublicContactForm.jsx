@@ -1,3 +1,4 @@
+import achieveLogo from "../assets/images/logo/achieve-logo-light.png";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FaCheck, FaExclamation, FaLock, FaCalendarCheck } from "react-icons/fa";
@@ -7,7 +8,7 @@ import "../assets/CSS/PublicContactForm.css";
 
 // Images live in /public/assets/images/site (same folder the marketing site uses).
 const IMG = "/assets/images/site";
-const cityToppersLogo = `${IMG}/logo__1_-removebg-preview.png`;
+const cityToppersLogo = achieveLogo;
 const parvHero = `${IMG}/parav_image.png`;
 
 // Public contact form, opened by typing /city-lifestyle in the address bar
@@ -167,7 +168,7 @@ export default function PublicContactForm() {
       <header className="cityFormHeader">
         <img
           src={cityToppersLogo}
-          alt="City Toppers - Meet Greet Repeat"
+          alt="Achieve - create it, achieve it"
           className="cityFormLogo"
         />
         <div className="cityFormParv">

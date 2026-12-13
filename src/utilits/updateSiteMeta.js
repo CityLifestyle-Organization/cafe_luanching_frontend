@@ -1,8 +1,8 @@
 // One brand for the whole site: every route - the public pages (home, parv,
-// contact, login ...) and the admin pages after login - shows the City
-// Lifestyle tab title and favicon.
+// contact, login ...) and the admin pages after login - shows the Achieve
+// tab title and favicon (files in /public, see FAVICON_SETUP.md).
 const FAVICON = "/favicon.png";
-const TITLE = "City Lifestyle";
+const TITLE = "Achieve";
 
 // The argument is ignored; kept so existing callers
 // (updateSiteMeta(isPrivate) in App.jsx) keep working unchanged.

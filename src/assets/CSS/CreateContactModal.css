@@ -52,7 +52,7 @@
 }
 
 .contactModalTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
   margin: 0;
@@ -74,7 +74,7 @@
 
 .contactCloseIconButton:hover {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .contactFormGrid {
@@ -98,7 +98,7 @@
 }
 
 .contactFieldLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 13.5px;
   font-weight: 600;
   text-align: left;
@@ -114,7 +114,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 10px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -150,7 +150,7 @@
 
 .referenceAddButton {
   background-color: #eceef2;
-  color: #1b2a4e;
+  color: #111111;
   border: none;
   border-radius: 10px;
   padding: 0 20px;
@@ -177,7 +177,7 @@
   align-items: center;
   gap: 8px;
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
   border-radius: 999px;
   padding: 6px 8px 6px 14px;
   font-size: 13px;
@@ -318,7 +318,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 8px;
   background-color: #ffffff;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -375,7 +375,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;

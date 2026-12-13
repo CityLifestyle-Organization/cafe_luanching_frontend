@@ -134,7 +134,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 8px;
   font-size: 16px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -191,7 +191,7 @@
 }
 
 .publicRegister-successTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 18px;
   font-weight: 700;
   margin: 0 0 6px 0;
@@ -242,7 +242,7 @@
 }
 
 .publicRegister-summaryValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 13.5px;
   font-weight: 600;
   text-align: right;
@@ -303,7 +303,7 @@
 }
 
 .publicRegister-registeredName {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 700;
   font-size: 15px;
   overflow: hidden;
@@ -321,7 +321,7 @@
    registered — same message as RegisterUsers.jsx, styled for this
    page's light content area rather than the dark hero. */
 .publicRegister-completeText {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
@@ -343,7 +343,7 @@
 }
 
 .publicRegister-errorTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 18px;
   font-weight: 700;
   margin: 0 0 6px 0;

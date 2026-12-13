@@ -57,7 +57,7 @@
   height: 46px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: #eaf0ff;
+  background: #fff1e3;
   color: var(--admin-accent);
   font-size: 20px;
   display: flex;
@@ -133,7 +133,7 @@
 
 .mergeMember__choice--on {
   border-color: var(--admin-accent);
-  background: #eaf0ff;
+  background: #fff1e3;
 }
 
 .mergeMember__choice input {

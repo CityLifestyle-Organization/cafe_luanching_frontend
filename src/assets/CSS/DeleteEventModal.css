@@ -41,14 +41,14 @@
 }
 
 .eventDeleteTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
   margin: 0 0 16px 0;
 }
 
 .eventDeleteMessage {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 15px;
   line-height: 1.6;
   margin: 0 0 22px 0;
@@ -67,7 +67,7 @@
 }
 
 .eventDeleteLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
 }
@@ -81,7 +81,7 @@
   border: none;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #f2f3f6;
   outline: none;
   transition: box-shadow 0.2s ease;
@@ -130,7 +130,7 @@
 }
 
 .eventDeletePasswordToggle:hover {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .eventDeleteError {

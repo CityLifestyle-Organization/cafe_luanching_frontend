@@ -35,7 +35,7 @@
 }
 
 .adminPage__pageTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 24px;
   font-weight: 800;
   margin: 0 0 4px 0;
@@ -140,7 +140,7 @@
 
 .adminPage__adminName {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .adminPage__nameCell {

@@ -1,5 +1,6 @@
 import "../assets/CSS/Login.css";
-import logo from "../assets/images/logo/city-lifestyle-logo.jpg";
+import logo from "../assets/images/logo/achieve-logo-light.png";
+import logoMark from "../assets/images/logo/achieve-mark.png";
 import { useState, useEffect } from "react";
 import {
   Alert,
@@ -361,7 +362,7 @@ const Login = () => {
 
             <img
               src={logo}
-              alt="City Lifestyle"
+              alt="Achieve - create it, achieve it"
               className="emsLogin__logo"
             />
 
@@ -399,12 +400,13 @@ const Login = () => {
 
         {/* Right Side */}
         <Grid size={{ xs: 12, md: 6 }} className="emsLogin__right">
+          <div className="emsLogin__rightInner">
           <Paper elevation={0} className="emsLogin__card">
 
             <div className="emsLogin__mobileBrand">
               <img
                 src={logo}
-                alt="City Lifestyle"
+                alt="Achieve - create it, achieve it"
                 className="emsLogin__mobileLogo"
               />
             </div>
@@ -415,6 +417,19 @@ const Login = () => {
                 onSubmit={handleSubmit}
                 noValidate
               >
+
+                {/* Heading of the sign-in card */}
+                <div className="emsLogin__head">
+                  <span className="emsLogin__headMark">
+                    <img src={logoMark} alt="" />
+                  </span>
+                  <Typography variant="h5" className="emsLogin__title">
+                    Welcome back
+                  </Typography>
+                  <Typography className="emsLogin__subtitle emsLogin__subtitle--tight">
+                    Sign in to manage your events, bookings and entries.
+                  </Typography>
+                </div>
 
                 {/* Only for a backend error that can't be safely
                     attributed to one field (e.g. the generic
@@ -884,6 +899,11 @@ const Login = () => {
               </form>
             )}
           </Paper>
+
+          <p className="emsLogin__footer">
+            &copy; {new Date().getFullYear()} Achieve &middot; create it, achieve it
+          </p>
+          </div>
         </Grid>
 
       </Grid>

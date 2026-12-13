@@ -22,15 +22,29 @@ export const getMemberReferencesApi = async () => {
   return response.data;
 };
 
+// Copy the Let's Run Contact Book in now (this also happens automatically).
+// Copy the Contact Books of the other two apps in now (this also happens automatically).
+export const syncContactsApi = async () => {
+  const response = await api.post("/members/sync-contacts");
+  return response.data;
+};
+
 // ================= IMPORT (.xlsx / .csv) =================
 // dryRun = true only checks the file (nothing is saved).
 // mode "all" also saves duplicate / invalid rows (flagged "Needs Fix").
-export const importMembersApi = async (file, { dryRun = false, mode = "valid" } = {}) => {
+// source = "cl" | "lr" | "cafe": which app the contacts belong to (they are saved in
+// THAT app's Contact Book). Empty = this app.
+export const importMembersApi = async (file, { dryRun = false, mode = "valid", source = "" } = {}) => {
   const formData = new FormData();
   formData.append("file", file);
 
+  const params = {};
+  if (dryRun) params.dryRun = true;
+  else if (mode === "all") params.mode = "all";
+  if (source) params.source = source;
+
   const response = await api.post("/members/import", formData, {
-    params: dryRun ? { dryRun: true } : mode === "all" ? { mode: "all" } : undefined,
+    params: Object.keys(params).length ? params : undefined,
   });
   return response.data;
 };

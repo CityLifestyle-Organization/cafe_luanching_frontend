@@ -172,7 +172,7 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(74, 144, 194, 0.35);
+  box-shadow: 0 4px 10px rgba(240, 128, 32, 0.35);
 }
 
 
@@ -185,7 +185,7 @@
 
 .dateChip {
   padding: 6px 12px;
-  background: rgba(74, 144, 194, 0.14);
+  background: rgba(240, 128, 32, 0.14);
   color: var(--admin-accent);
   border-radius: 20px;
   font-size: 13px;

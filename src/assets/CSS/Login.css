@@ -16,13 +16,11 @@
   --login-text: #ffffff;
   --login-text-muted: rgba(255, 255, 255, 0.60);
   --login-text-faint: rgba(255, 255, 255, 0.45);
-  /* Navy-blue palette pulled from the logo (light steel-blue for
-     highlights/focus states, deep navy for the gradient's dark end)
-     so the page reads as one brand with the logo, instead of the
-     previous tan/beige accent. */
-  --login-accent: #4A90C2;
-  --login-accent-strong: #0B2A44;
-  --login-accent-gradient: linear-gradient(135deg, #2F6F9E, #0B2A44);
+  /* Achieve brand: orange from the logo for highlights / focus states,
+     a deeper orange for the gradient's dark end. */
+  --login-accent: #f08020;
+  --login-accent-strong: #a84f00;
+  --login-accent-gradient: linear-gradient(135deg, #e0700f, #a84f00);
   --login-error: #ff6b6b;
 }
 
@@ -34,21 +32,38 @@
 }
 
 .emsLogin__container {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
   min-height: 100vh;
+  margin: 0;
+}
+
+/* Two EQUAL halves, whatever the Grid sizing does: left = branding,
+   right = sign-in card. Each half centres its own content, so the
+   spacing is the same on every screen width. */
+.emsLogin__container > .emsLogin__left,
+.emsLogin__container > .emsLogin__right {
+  flex: 0 0 50% !important;
+  width: 50% !important;
+  max-width: 50% !important;
+  min-width: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 /* ===== Left branding panel (desktop) ===== */
 .emsLogin__left {
   background:
-    radial-gradient(circle at 25% 15%, rgba(74, 144, 194, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 85%, rgba(74, 144, 194, 0.12), transparent 50%),
+    radial-gradient(circle at 25% 15%, rgba(240, 128, 32, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(240, 128, 32, 0.12), transparent 50%),
     #0f0f0f;
   border-right: 1px solid var(--login-border);
   display: flex;
   justify-content: center;
   align-items: center;
   color: #fff;
-  padding: 40px;
+  padding: 48px 56px;
   box-sizing: border-box;
 }
 
@@ -64,14 +79,21 @@
    background instead of changing the logo itself. */
 .emsLogin__logo {
   display: block;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 22px;
-  box-shadow:
-    0 0 0 3px rgba(74, 144, 194, 0.28),
-    0 8px 24px rgba(0, 0, 0, 0.5);
+  width: 320px;
+  max-width: 85%;
+  height: auto;
+  margin-bottom: 30px;
+}
+
+/* thin orange line under the logo */
+.emsLogin__logo + .emsLogin__brandSubTitle::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  margin-bottom: 18px;
+  background: var(--login-accent-gradient);
 }
 
 .emsLogin__illustration {
@@ -107,11 +129,12 @@
 }
 
 .emsLogin__brandDescription {
-  line-height: 1.8;
+  line-height: 1.75;
   color: var(--login-text-muted);
   opacity: 1;
-  margin-bottom: 32px !important;
-  font-size: 15px;
+  margin-bottom: 34px !important;
+  font-size: 16px;
+  max-width: 420px;
 }
 
 .emsLogin__featureGrid {
@@ -123,11 +146,12 @@
 .emsLogin__featureCard {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 16px 18px;
   border-radius: 14px;
   text-align: left;
-  background: rgba(255, 255, 255, 0.05);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--login-border);
   backdrop-filter: blur(10px);
   color: #fff;
@@ -137,15 +161,20 @@
 .emsLogin__featureCard:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(74, 144, 194, 0.4);
+  border-color: rgba(240, 128, 32, 0.4);
 }
 
 .emsLogin__featureIcon {
   display: flex;
   align-items: center;
-  font-size: 18px;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 16px;
   flex-shrink: 0;
   color: var(--login-accent);
+  background: rgba(240, 128, 32, 0.12);
 }
 
 /* ===== Right side / form ===== */
@@ -153,19 +182,76 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 24px;
+  padding: 48px 32px;
   box-sizing: border-box;
 }
 
-.emsLogin__card {
+.emsLogin__rightInner {
   width: 100%;
   max-width: 460px;
-  padding: 50px 40px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.emsLogin__card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 48px 44px 42px !important;
   border-radius: 20px !important;
   background: var(--login-surface) !important;
   border: 1px solid var(--login-border);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5) !important;
   box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* orange accent line on top of the card */
+.emsLogin__card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--login-accent-gradient);
+}
+
+/* heading of the sign-in view */
+.emsLogin__head {
+  margin-bottom: 30px;
+}
+
+.emsLogin__headMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  background: rgba(240, 128, 32, 0.12);
+  border: 1px solid rgba(240, 128, 32, 0.3);
+}
+
+.emsLogin__headMark img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.emsLogin__subtitle--tight {
+  margin-top: 6px !important;
+  margin-bottom: 0 !important;
+  font-size: 14px;
+}
+
+.emsLogin__footer {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--login-text-faint);
 }
 
 /* Compact brand mark shown only when the branding panel is hidden */
@@ -180,12 +266,9 @@
 }
 
 .emsLogin__mobileLogo {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
+  height: 30px;
+  width: auto;
   flex-shrink: 0;
-  box-shadow: 0 0 0 2px rgba(74, 144, 194, 0.35);
 }
 
 .emsLogin__title {
@@ -233,7 +316,7 @@
   --cb-border: rgba(255, 255, 255, 0.45);
   --cb-bg: rgba(255, 255, 255, 0.04);
   --cb-hover-border: var(--login-accent);
-  --cb-checked-bg: #2F6F9E;
+  --cb-checked-bg: #e0700f;
   --cb-checked-border: var(--login-accent);
 }
 
@@ -515,8 +598,14 @@
 
 }
 @media (max-width: 900px) {
-  .emsLogin__left {
-    display: none;
+  .emsLogin__container > .emsLogin__left {
+    display: none !important;
+  }
+
+  .emsLogin__container > .emsLogin__right {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 }
 /* 768px */
@@ -575,30 +664,5 @@
   .emsLogin__optionRow {
     flex-direction: column;
     align-items: flex-start;
-  }
-}
-/* ===== 50 / 50 split, independent of the MUI Grid version =====
-   Same layout as the original project: left branding panel takes half
-   the screen, the login card is centred in the other half. ===== */
-@media (min-width: 901px) {
-  .emsLogin__page .emsLogin__container {
-    display: flex;
-    flex-wrap: nowrap;
-  }
-  .emsLogin__page .emsLogin__container > .emsLogin__left,
-  .emsLogin__page .emsLogin__container > .emsLogin__right {
-    flex: 0 0 50%;
-    width: 50%;
-    max-width: 50%;
-  }
-}
-@media (max-width: 900px) {
-  .emsLogin__page .emsLogin__container {
-    display: flex;
-  }
-  .emsLogin__page .emsLogin__container > .emsLogin__right {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
   }
 }

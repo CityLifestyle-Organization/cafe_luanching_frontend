@@ -54,7 +54,7 @@
 }
 
 .bookingResendTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 22px 0;
@@ -69,7 +69,7 @@
 
 .bookingResendMobile {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 /* The multi-ticket picker (CommonSelect) previously rendered with no
@@ -83,7 +83,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   cursor: pointer;

@@ -7,7 +7,7 @@
 
 .memberPage__personName {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .memberPage__status {
@@ -28,7 +28,7 @@
 
 .memberPage__movedTag {
   display: inline-block;
-  background: #eaf0ff;
+  background: #fff1e3;
   color: #2a4a9a;
   padding: 3px 12px;
   border-radius: 999px;
@@ -48,7 +48,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #eaf0ff;
+  background: #fff1e3;
   color: var(--admin-accent);
   border: none;
   border-radius: 8px;
@@ -96,4 +96,34 @@
   background: #fdecec;
   color: #d63a3a;
   vertical-align: middle;
+}
+/* Source tags (City Lifestyle / Let's Run) */
+.memberPage__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.memberPage__tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.memberPage__tag--cl {
+  background: #fde8f4;
+  color: #b0307d;
+}
+
+.memberPage__tag--lr {
+  background: #fff0e0;
+  color: #b3580a;
+}
+
+.memberPage__tag--cafe {
+  background: #e3f6ec;
+  color: #1c7a4a;
 }

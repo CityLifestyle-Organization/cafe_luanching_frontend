@@ -25,7 +25,7 @@
 }
 
 .pageRoleTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 24px;
   font-weight: 800;
   margin: 0 0 4px 0;
@@ -85,7 +85,7 @@
   background-color: #f2f3f6;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   outline: none;
   cursor: pointer;
   min-width: 90px;
@@ -112,7 +112,7 @@
   background: transparent;
   outline: none;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   width: 100%;
 }
 
@@ -195,7 +195,7 @@
 }
 .roleName {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
   text-transform: capitalize;
 }
 
@@ -230,7 +230,7 @@
 }
 
 .actionButton.open {
-  background-color: rgba(74, 144, 194, 0.14);
+  background-color: rgba(240, 128, 32, 0.14);
   color: var(--admin-accent);
 }
 

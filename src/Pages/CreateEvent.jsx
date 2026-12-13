@@ -12,6 +12,7 @@ import { createEvent, updateEvent, getEventById } from "../redux/event/eventThun
 import { clearEventState } from "../redux/event/eventSlice";
 import { showSuccess, showError } from "../utilits/toast";
 import RichTextEditor from "../Components/RichTextEditor";
+import EventImagesSection, { EVENT_IMAGE_KEYS } from "../Components/EventImagesSection";
 import "../assets/CSS/RichTextEditor.css";
 import "../assets/CSS/CreateEvent.css";
 import Sidebar from '../Components/Sidebar';
@@ -218,7 +219,146 @@ const isFieldEmpty = (key, value) =>
     ? isRichTextEmpty(value)
     : !value || (typeof value === "string" && value.trim() === "");
 
+// Values a WhatsApp template variable can be (same keys as the backend, utils/waTemplateVars.js).
+const WA_VAR_KEYS = [
+  ["name", "Guest name"],
+  ["title", "Event title"],
+  ["edition", "Edition"],
+  ["editionName", "Edition, else title"],
+  ["date", "13-12-2026"],
+  ["longDate", "13 December 2026"],
+  ["time", "Start time"],
+  ["venue", "Venue + address"],
+  ["venueName", "Venue name"],
+  ["address", "Address"],
+  ["mapLink", "Google Maps link"],
+  ["dressCode", "Dress code"],
+  ["passLink", "Pass link"],
+  ["invitationId", "Invitation ID"],
+  ["bookingNumber", "Booking number"],
+  ["guests", "No. of guests"],
+  ["invitedBy", "Invited by"],
+];
+
+// Messages of an event, in groups.
+const WA_GROUPS = [
+  {
+    title: "Registration, pass & reminder",
+    sub: "The main messages every guest gets.",
+    items: [
+      {
+        prefix: "waRegistration",
+        heading: "Registration received",
+        sub: "Sent right after someone submits the public form.",
+        tplPlaceholder: "blank = default (.env)",
+        varsPlaceholder: "name, title, invitedBy",
+      },
+      {
+        prefix: "waInvitation",
+        heading: "Invitation / pass",
+        sub: "Sent with the digital pass link when the guest is approved / booked.",
+        tplPlaceholder: "event_invitation_template (blank = default)",
+        varsPlaceholder:
+          "name, title, name, guests, date, time, venueName, dressCode, invitationId, passLink, mapLink",
+      },
+      {
+        prefix: "waReminder",
+        heading: "Reminder (Yes / No)",
+        sub: "Attendance reminder with Yes and No buttons.",
+        tplPlaceholder: "blank = default (.env)",
+        varsPlaceholder: "name, title, longDate, time, venueName",
+      },
+    ],
+  },
+  {
+    title: "Invitation cards",
+    sub: "The card design itself is uploaded in Invite Cards. Here only the message that goes with it.",
+    items: [
+      {
+        prefix: "waInviteCard",
+        heading: "Invite Cards message",
+        sub: "Bulk send from the Invite Cards page (uses the active event).",
+        tplPlaceholder: "blank = default (.env)",
+        varsPlaceholder: "name",
+      },
+      {
+        prefix: "waGuestCard",
+        heading: "Guest List invitation card",
+        sub: "Guest List -> select guests -> Send Invitation Card.",
+        tplPlaceholder: "invition_card_template (blank = default)",
+        varsPlaceholder: "name",
+      },
+    ],
+  },
+  {
+    title: "Pass changes",
+    sub: "Messages sent when an admin cancels a pass or rejects a guest.",
+    items: [
+      {
+        prefix: "waPassCancel",
+        heading: "Pass cancelled",
+        sub: "Sent when Cancel Pass is used.",
+        tplPlaceholder: "pass_cancelled_notice (blank = default)",
+        varsPlaceholder: "name, editionName",
+      },
+      {
+        prefix: "waRejection",
+        heading: "Rejected",
+        sub: "Sent once when a guest is marked Rejected.",
+        tplPlaceholder: "parv_next_invitation (blank = default)",
+        varsPlaceholder: "name",
+      },
+    ],
+  },
+  {
+    title: "Tickets & registration link",
+    sub: "Sent after a booking (ticket PDF and the link to fill the guest details).",
+    items: [
+      {
+        prefix: "waTicket",
+        heading: "Ticket download",
+        sub: "Sent with the ticket PDF button once the guest has registered.",
+        tplPlaceholder: "event_ticket_download (blank = default)",
+        varsPlaceholder: "name",
+      },
+      {
+        prefix: "waRegLink",
+        heading: "Registration link",
+        sub: "Sent after a booking so the guest can fill in the details.",
+        tplPlaceholder: "event_registration_link (blank = default)",
+        varsPlaceholder: "name, title, bookingNumber",
+      },
+    ],
+  },
+  {
+    title: "Invite Cards - text only",
+    sub: "Used instead of the card message above when you want NO card image (plain text template).",
+    items: [
+      {
+        prefix: "waInviteText",
+        heading: "Invite Cards text message",
+        sub: "If this is filled, Invite Cards sends this text template (no card image).",
+        tplPlaceholder: "blank = card message / default (.env)",
+        varsPlaceholder: "name",
+      },
+    ],
+  },
+];
+
+const WA_MESSAGES = WA_GROUPS.flatMap((g) => g.items);
+
+const WA_FORM_DEFAULTS = WA_MESSAGES.reduce(
+  (acc, m) => ({
+    ...acc,
+    [`${m.prefix}Template`]: "",
+    [`${m.prefix}Language`]: "",
+    [`${m.prefix}Vars`]: "",
+  }),
+  {}
+);
+
 const INITIAL_FORM_DATA = {
+  ...WA_FORM_DEFAULTS,
   title: "",
   edition: "",
   startDateTime: "",
@@ -269,6 +409,21 @@ export default function CreateEvent() {
   // existing image untouched in that case, so nothing else needs to change
   // there.
   const [existingImageUrl, setExistingImageUrl] = useState(null);
+
+  // Create / Edit form is split in 2 parts: 1 = event details, 2 = messages & pass design
+  // (optional). Pass / Yes-No page pictures: picked files / removals, and the urls the event
+  // already has (edit mode). See Components/EventImagesSection.jsx.
+  const [activePart, setActivePart] = useState(1);
+  const [imageEdits, setImageEdits] = useState({});
+  // Which message boxes of tab 2 are open (a box with a value opens by itself, see below).
+  const [openMessages, setOpenMessages] = useState({});
+  const toggleMessage = useCallback((prefix) => {
+    setOpenMessages((prev) => ({ ...prev, [prefix]: !prev[prefix] }));
+  }, []);
+  const [existingImages, setExistingImages] = useState({});
+  const handleImageEdit = useCallback((key, next) => {
+    setImageEdits((prev) => ({ ...prev, [key]: next }));
+  }, []);
 
   // Field-level validation/API errors, keyed by formData field name, shown
   // directly under their respective inputs instead of via Toastify.
@@ -328,8 +483,20 @@ export default function CreateEvent() {
           termsConditions: event.termsConditions || "",
           videoLink: "",
           videoLinks: Array.isArray(event.videoLinks) ? event.videoLinks : [],
+          ...WA_MESSAGES.reduce(
+            (acc, m) => ({
+              ...acc,
+              [`${m.prefix}Template`]: event[`${m.prefix}Template`] || "",
+              [`${m.prefix}Language`]: event[`${m.prefix}Language`] || "",
+              [`${m.prefix}Vars`]: event[`${m.prefix}Vars`] || "",
+            }),
+            {}
+          ),
         });
         setExistingImageUrl(event.image || null);
+        setExistingImages(
+          EVENT_IMAGE_KEYS.reduce((acc, key) => ({ ...acc, [key]: event.eventImages?.[key]?.url || "" }), {})
+        );
       })
       .catch((err) => {
         if (cancelled) return;
@@ -357,6 +524,8 @@ export default function CreateEvent() {
       );
       setFormData(INITIAL_FORM_DATA);
       setUploadedImage(null);
+      setImageEdits({});
+      setActivePart(1);
       setFormErrors({});
       dispatch(clearEventState());
       navigate("/event");
@@ -603,6 +772,7 @@ export default function CreateEvent() {
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      setActivePart(1); // every required field is in part 1
       return;
     }
 
@@ -625,6 +795,23 @@ export default function CreateEvent() {
     payload.append("termsConditions", formData.termsConditions);
     payload.append("videoLinks", JSON.stringify(formData.videoLinks));
 
+    // Messages: template name / language / variables (blank = the .env / default one).
+    WA_MESSAGES.forEach((m) => {
+      ["Template", "Language", "Vars"].forEach((part) => {
+        const field = `${m.prefix}${part}`;
+        payload.append(field, String(formData[field] || "").trim());
+      });
+    });
+
+    // Pass / Yes-No page pictures: a new file replaces the old one, "Remove" clears it
+    // (back to the default). Untouched ones are not sent at all.
+    EVENT_IMAGE_KEYS.forEach((key) => {
+      const edit = imageEdits[key];
+      if (!edit) return;
+      if (edit.file) payload.append(key, edit.file);
+      else if (edit.removed) payload.append(`remove${key[0].toUpperCase()}${key.slice(1)}`, "true");
+    });
+
     if (uploadedImage) {
       payload.append("image", uploadedImage);
     }
@@ -637,7 +824,7 @@ export default function CreateEvent() {
     } else {
       dispatch(createEvent(payload));
     }
-  }, [loading, formData, uploadedImage, dispatch, isEditMode, eventId]);
+  }, [loading, formData, uploadedImage, imageEdits, dispatch, isEditMode, eventId]);
 
   // Derived from the `nowLocalDateTime` state so it stays in sync with
   // whatever the pickers were last refreshed to (see openDateTimePicker /
@@ -680,7 +867,37 @@ export default function CreateEvent() {
           </div>
         ) : (
         <div className="createEvent__body">
-          <div className="createEvent__grid">
+          <div className="createEvent__steps" role="tablist" aria-label="Create event parts">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activePart === 1}
+              className={`createEvent__step ${activePart === 1 ? "createEvent__step--active" : ""}`}
+              onClick={() => setActivePart(1)}
+            >
+              <span className="createEvent__stepNum">1</span>
+              <span className="createEvent__stepText">
+                <strong>Event details</strong>
+                <small>Name, date, venue, description</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activePart === 2}
+              className={`createEvent__step ${activePart === 2 ? "createEvent__step--active" : ""}`}
+              onClick={() => setActivePart(2)}
+            >
+              <span className="createEvent__stepNum">2</span>
+              <span className="createEvent__stepText">
+                <strong>Messages &amp; pass design</strong>
+                <small>WhatsApp templates &amp; images (optional)</small>
+              </span>
+            </button>
+          </div>
+
+          {/* PART 1 - the event itself */}
+          <div className={`createEvent__grid ${activePart === 1 ? "" : "createEvent__grid--hidden"}`}>
             <div className="createEvent__column">
               <div className="createEvent__fieldGroup">
                 <label className="createEvent__label" htmlFor="createEvent-title">
@@ -987,7 +1204,141 @@ export default function CreateEvent() {
             </div>
           </div>
 
+          {/* PART 2 - WhatsApp messages and pass / Yes-No page pictures (all optional) */}
+          <div className={`createEvent__grid ${activePart === 2 ? "" : "createEvent__grid--hidden"}`}>
+            <div className="createEvent__column">
+              <section className="createEvent__card">
+                <div className="createEvent__cardHead">
+                  <h3 className="createEvent__cardTitle">WhatsApp messages</h3>
+                  <p className="createEvent__cardSub">
+                    Optional. Leave a message blank to keep the default template of the server.
+                    Fill it to use a new approved template for this event &ndash; no code change.
+                  </p>
+                </div>
+
+                <div className="waKeys">
+                  <span className="waKeys__title">Variables you can use in {"{{1}}, {{2}}"} ...</span>
+                  <div className="waKeys__list">
+                    {WA_VAR_KEYS.map(([key, label]) => (
+                      <code key={key} className="waKeys__chip" title={label}>
+                        {key}
+                      </code>
+                    ))}
+                  </div>
+                </div>
+
+                {WA_GROUPS.map((group) => (
+                  <div key={group.title} className="waGroup">
+                    <div className="waGroup__head">
+                      <h4 className="createEvent__subTitle">{group.title}</h4>
+                      <p className="createEvent__hint">{group.sub}</p>
+                    </div>
+
+                    {group.items.map((m) => {
+                      const tpl = String(formData[`${m.prefix}Template`] || "").trim();
+                      const isOpen = Boolean(openMessages[m.prefix]);
+                      return (
+                        <div key={m.prefix} className={`waItem ${isOpen ? "waItem--open" : ""}`}>
+                          <button
+                            type="button"
+                            className="waItem__head"
+                            onClick={() => toggleMessage(m.prefix)}
+                            aria-expanded={isOpen}
+                          >
+                            <span className="waItem__text">
+                              <strong>{m.heading}</strong>
+                              <small>{m.sub}</small>
+                            </span>
+                            <span className={`waItem__badge ${tpl ? "waItem__badge--custom" : ""}`}>
+                              {tpl || "Default"}
+                            </span>
+                            <span className="waItem__chevron" aria-hidden="true">
+                              {isOpen ? "\u25B2" : "\u25BC"}
+                            </span>
+                          </button>
+
+                          {isOpen && (
+                            <div className="waItem__body">
+                              <div className="createEvent__fieldRow">
+                                <div className="createEvent__fieldGroup">
+                                  <label className="createEvent__label" htmlFor={`createEvent-${m.prefix}Template`}>
+                                    Template Name
+                                  </label>
+                                  <input
+                                    id={`createEvent-${m.prefix}Template`}
+                                    type="text"
+                                    className="createEvent__input"
+                                    placeholder={m.tplPlaceholder}
+                                    value={formData[`${m.prefix}Template`]}
+                                    onChange={handleFieldChange(`${m.prefix}Template`)}
+                                  />
+                                </div>
+                                <div className="createEvent__fieldGroup">
+                                  <label className="createEvent__label" htmlFor={`createEvent-${m.prefix}Language`}>
+                                    Language
+                                  </label>
+                                  <input
+                                    id={`createEvent-${m.prefix}Language`}
+                                    type="text"
+                                    className="createEvent__input"
+                                    placeholder="en"
+                                    value={formData[`${m.prefix}Language`]}
+                                    onChange={handleFieldChange(`${m.prefix}Language`)}
+                                  />
+                                </div>
+                              </div>
+
+                              {(
+                                <div className="createEvent__fieldGroup">
+                                  <label className="createEvent__label" htmlFor={`createEvent-${m.prefix}Vars`}>
+                                    Template Variables
+                                  </label>
+                                  <input
+                                    id={`createEvent-${m.prefix}Vars`}
+                                    type="text"
+                                    className="createEvent__input"
+                                    placeholder={m.varsPlaceholder}
+                                    value={formData[`${m.prefix}Vars`]}
+                                    onChange={handleFieldChange(`${m.prefix}Vars`)}
+                                  />
+                                  <small className="createEvent__hint">
+                                    What {"{{1}}, {{2}}, {{3}}"} ... of the template are, in order. Blank = default order.
+                                  </small>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </section>
+            </div>
+
+            <div className="createEvent__column">
+              <section className="createEvent__card">
+                <div className="createEvent__cardHead">
+                  <h3 className="createEvent__cardTitle">Pass &amp; page images</h3>
+                  <p className="createEvent__cardSub">
+                    Background and logo of the guest pass, and the logo of the Yes / No page. Optional.
+                  </p>
+                </div>
+                <EventImagesSection value={imageEdits} existing={existingImages} onChange={handleImageEdit} />
+              </section>
+            </div>
+          </div>
+
           <div className="createEvent__actions">
+            {activePart === 1 ? (
+              <button type="button" className="createEvent__stepButton" onClick={() => setActivePart(2)}>
+                Next: Messages &amp; pass design &rarr;
+              </button>
+            ) : (
+              <button type="button" className="createEvent__stepButton" onClick={() => setActivePart(1)}>
+                &larr; Back to event details
+              </button>
+            )}
             <button type="button" className="createEvent__closeButton" onClick={handleClose}>
               Close
             </button>

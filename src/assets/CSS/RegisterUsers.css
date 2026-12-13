@@ -148,7 +148,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 8px;
   font-size: 16px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -228,7 +228,7 @@
 }
 
 .bookingRegister-summaryValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 13.5px;
   font-weight: 600;
   text-align: right;
@@ -255,7 +255,7 @@
 }
 
 .bookingRegister-errorTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 18px;
   font-weight: 700;
   margin: 0 0 6px 0;
@@ -277,7 +277,7 @@
 /* Shown under the grid/slot once every ticket on this booking is
    registered — same message/style as PublicRegisterUser.css. */
 .bookingRegister-completeText {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   text-align: center;
@@ -411,7 +411,7 @@
 }
 
 .bookingRegister-registeredName {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 700;
   font-size: 15px;
   overflow: hidden;

@@ -1,4 +1,5 @@
 import "../assets/CSS/Home.css";
+import achieveLogo from "../assets/images/logo/achieve-logo-light.png";
 
 const IMG = "/assets/images/city-lifestyle";
 
@@ -14,7 +15,7 @@ export default function Home() {
       <header className="cl-header cl-grid-bg">
         <div className="cl-header-inner">
           <a href="/" className="cl-logo cl-reveal" style={{ "--delay": "0s" }}>
-            <img src={`${IMG}/logo.png`} alt="City Lifestyle Logo" />
+            <img src={achieveLogo} alt="Achieve - create it, achieve it" />
           </a>
 
           <a target="_blank" rel="noreferrer" href="https://wa.me/919173351269">

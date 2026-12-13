@@ -8,7 +8,7 @@
 }
 
 .bookingView-title {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 24px;
   font-weight: 800;
   margin: 0 0 4px 0;
@@ -59,7 +59,7 @@
 
 .bookingView-stateRetryBtn {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
   border: none;
   border-radius: 8px;
   padding: 8px 20px;
@@ -88,7 +88,7 @@
 }
 
 .bookingView-detailsTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 20px;
   font-weight: 800;
   margin: 0 0 20px 0;
@@ -108,12 +108,12 @@
 }
 
 .bookingView-detailsLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 700;
 }
 
 .bookingView-detailsColon {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 700;
 }
 
@@ -137,7 +137,7 @@
 }
 
 .bookingView-totalPayLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 15px;
   font-weight: 800;
 }
@@ -155,7 +155,7 @@
 }
 
 .bookingView-totalPayValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 20px;
   font-weight: 800;
   white-space: nowrap;
@@ -193,7 +193,7 @@
   text-align: left;
   font-size: 14px;
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
   padding: 10px 14px;
   border-bottom: 1px solid #eef0f2;
   white-space: nowrap;

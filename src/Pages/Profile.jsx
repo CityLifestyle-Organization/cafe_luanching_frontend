@@ -117,7 +117,7 @@ export default function Profile() {
   // name instead of a hardcoded "CL", matching Header.jsx.
   const LOGO_AVATAR = `https://ui-avatars.com/api/?name=${encodeURIComponent(
     profile?.name || "U"
-  )}&background=17a2b8&color=fff&bold=true`;
+  )}&background=f08020&color=fff&bold=true`;
 
   const avatarUrl = profile?.profileImage || LOGO_AVATAR;
 

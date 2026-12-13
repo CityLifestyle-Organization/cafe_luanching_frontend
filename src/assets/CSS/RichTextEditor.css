@@ -61,12 +61,12 @@
 }
 
 .richTextEditor__toolbarBtn--active {
-  background: rgba(74, 144, 194, 0.14);
+  background: rgba(240, 128, 32, 0.14);
   color: var(--admin-accent);
 }
 
 .richTextEditor__toolbarBtn--active:hover {
-  background: rgba(74, 144, 194, 0.20);
+  background: rgba(240, 128, 32, 0.20);
   color: var(--admin-accent-strong);
 }
 

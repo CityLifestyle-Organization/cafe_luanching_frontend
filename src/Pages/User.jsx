@@ -19,7 +19,7 @@ import { Link } from "react-router-dom";
 import { getErrorText } from "../utilits/apiError";
 import useClickOutside from "../hooks/useClickOutside";
 import { ALL_ROWS_OPTION } from "../utilits/rowsPerPage";
-const LOGO_AVATAR = "https://ui-avatars.com/api/?name=SA&background=17a2b8&color=fff&bold=true";
+const LOGO_AVATAR = "https://ui-avatars.com/api/?name=SA&background=f08020&color=fff&bold=true";
 
 // Options for the "rows per page" select. Lives in the page (not inside
 // CommonSelect) since CommonSelect must never hardcode page-specific options.

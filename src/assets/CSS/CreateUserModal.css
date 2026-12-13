@@ -52,7 +52,7 @@
 }
 
 .modalTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
   margin: 0;
@@ -74,7 +74,7 @@
 
 .closeIconButton:hover {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .photoSection {
@@ -85,7 +85,7 @@
 }
 
 .photoLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   margin: 0 0 12px 0;
@@ -176,7 +176,7 @@
 }
 
 .fieldLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 13.5px;
   font-weight: 600;
   text-align: left;
@@ -192,7 +192,7 @@
   border: 1px solid #e3e4ea;
   border-radius: 10px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -244,7 +244,7 @@
 }
 
 .fieldPasswordToggle:hover {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .modalFooter {

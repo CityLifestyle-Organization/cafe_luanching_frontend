@@ -34,7 +34,7 @@
 }
 
 .contactPage__pageTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 24px;
   font-weight: 800;
   margin: 0 0 4px 0;
@@ -149,7 +149,7 @@
   background-color: #f2f3f6;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   outline: none;
   cursor: pointer;
   min-width: 90px;
@@ -164,7 +164,7 @@
   background-color: #f2f3f6;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   outline: none;
   cursor: pointer;
   min-width: 190px;
@@ -192,7 +192,7 @@
   background: transparent;
   outline: none;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   width: 100%;
 }
 
@@ -273,7 +273,7 @@
 }
 
 .contactPage__sortHeader:hover {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .contactPage__sortHeader:focus-visible {
@@ -322,7 +322,7 @@
 
 .contactPage__contactName {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 /* Address is the one free-text column long enough to need wrapping —
@@ -370,7 +370,7 @@
 }
 
 .contactPage__referenceSummaryTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 18px;
   font-weight: 700;
   margin: 0;
@@ -624,7 +624,7 @@
 
 .contactPage__statusTabCount {
   background: rgba(255, 255, 255, 0.85);
-  color: #1b2a4e;
+  color: #111111;
   border-radius: 999px;
   min-width: 22px;
   padding: 1px 7px;
@@ -646,7 +646,7 @@
 }
 
 .contactPage__bulkCount {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 700;
 }
@@ -684,7 +684,7 @@
 .contactPage__bulkBtn--delete { background: #d63a3a; color: #ffffff; }
 .contactPage__bulkBtn--pending { background: #fff4e5; color: #b36a00; }
 .contactPage__bulkBtn--whatsapp { background: #25d366; color: #ffffff; }
-.contactPage__bulkBtn--reminder { background: #1b2a4e; color: #ffffff; }
+.contactPage__bulkBtn--reminder { background: #111111; color: #ffffff; }
 .contactPage__bulkBtn--card { background: #1f9d55; color: #ffffff; }
 .contactPage__bulkBtn--clear { background: #ffffff; color: #4a4d5e; border: 1px solid #dcdde4; }
 
@@ -801,7 +801,7 @@
 
 .contactPage__statusTabCount {
   background: #ffffff;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .contactPage__bulkBar {
@@ -896,7 +896,7 @@
 /* Edition (event) a guest was moved into from Member List. */
 .contactPage__editionTag {
   display: inline-block;
-  background: #eaf0ff;
+  background: #fff1e3;
   color: #2a4a9a;
   padding: 3px 12px;
   border-radius: 999px;

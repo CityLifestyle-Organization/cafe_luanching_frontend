@@ -52,7 +52,7 @@
 }
 
 .bookingUserTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
   margin: 0;
@@ -74,7 +74,7 @@
 
 .bookingUserCloseIconButton:hover {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .bookingUserProfileSection {
@@ -86,7 +86,7 @@
 }
 
 .bookingUserProfileLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   padding-top: 8px;
@@ -180,7 +180,7 @@
 }
 
 .bookingUserLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
 }
@@ -194,7 +194,7 @@
   border: none;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #f2f3f6;
   outline: none;
   transition: box-shadow 0.2s ease;

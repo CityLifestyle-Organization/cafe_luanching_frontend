@@ -19,7 +19,7 @@ import { FaFlag } from 'react-icons/fa6';
 
 import '../assets/CSS/Sidebar.css';
 // Same logo file as the Login page.
-import cityLifestyleLogo from '../assets/images/logo/city-lifestyle-logo.jpg';
+import achieveLogo from '../assets/images/logo/achieve-logo-light.png';
 
 const menuItems = [
   {
@@ -71,8 +71,6 @@ const menuItems = [
     submenu: [
       // WhatsApp invitation cards (name only).
       { label: 'Invitation Cards', path: '/invite-cards' },
-      // Invitation card + unique QR per guest (for entry).
-      { label: 'Invitation QR Cards', path: '/invite-qr-cards' },
       // Guest card link design (guest adds own photo + name).
       { label: 'Guest Card', path: '/guest-card-design' },
     ],
@@ -231,14 +229,10 @@ export default function Sidebar() {
         <div className='sidebarHeader'>
           <div className='logoWrap'>
             <img
-              src={cityLifestyleLogo}
-              alt='City Lifestyle'
-              className='logoIcon'
+              src={achieveLogo}
+              alt='Achieve - create it, achieve it'
+              className='logoWide'
             />
-            <div className='logoText'>
-              <span className='logoShubh'>City</span>
-              <span className='logoHindi'>LifeStyle</span>
-            </div>
           </div>
 
           <button

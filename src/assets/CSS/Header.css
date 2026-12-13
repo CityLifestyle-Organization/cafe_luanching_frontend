@@ -33,7 +33,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all .25s ease;
-  box-shadow: 0 6px 18px rgba(74,144,194,.25);
+  box-shadow: 0 6px 18px rgba(240, 128, 32,.25);
 }
 
 .scanQrButton svg {
@@ -42,7 +42,7 @@
 
 .scanQrButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(74,144,194,.35);
+  box-shadow: 0 12px 24px rgba(240, 128, 32,.35);
 }
 
 .scanQrButton:active {
@@ -58,7 +58,7 @@
   border: none;
   border-radius: 10px;
   background: transparent;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 20px;
   cursor: pointer;
   transition: background-color .2s ease, opacity .2s ease;
@@ -80,7 +80,7 @@
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: #1b2a4e;
+  color: #111111;
   cursor: pointer;
   padding: 6px;
   border-radius: 8px;
@@ -95,7 +95,7 @@
   text-align: center;
   font-size: 18px;
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
   display: none;
 }
 

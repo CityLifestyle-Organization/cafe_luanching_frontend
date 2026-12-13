@@ -52,7 +52,7 @@
 }
 
 .cardAmountValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 30px;
   font-weight: 800;
   line-height: 1.15;
@@ -131,7 +131,7 @@
 }
 
 .rowLabel {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 500;
   word-break: break-word;
@@ -140,7 +140,7 @@
 }
 
 .rowValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   /* Was white-space:nowrap. Fine for short numbers/dates, but this
@@ -165,7 +165,7 @@
 }
 
 .cardNote {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   margin: 4px 0 0 0;
@@ -310,8 +310,8 @@
 
 .cardInfoBtn:hover,
 .cardInfoBtn:focus-visible {
-  color: #1b2a4e;
-  background-color: rgba(27, 42, 78, 0.08);
+  color: #111111;
+  background-color: rgba(17, 17, 17, 0.08);
 }
 
 .cardInfoBtn:focus {
@@ -319,7 +319,7 @@
 }
 
 .cardInfoBtn:focus-visible {
-  box-shadow: 0 0 0 3px var(--admin-focus-ring, rgba(27, 42, 78, 0.2));
+  box-shadow: 0 0 0 3px var(--admin-focus-ring, rgba(17, 17, 17, 0.2));
 }
 
 .cardInfoTooltip {
@@ -334,7 +334,7 @@
   gap: 4px;
   padding: 12px 14px;
   border-radius: 10px;
-  background-color: #1b2a4e;
+  background-color: #111111;
   color: #ffffff;
   font-size: 12.5px;
   line-height: 1.5;

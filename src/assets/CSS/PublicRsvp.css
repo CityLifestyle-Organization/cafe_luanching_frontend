@@ -6,7 +6,7 @@
   padding: 24px 16px;
   background: linear-gradient(160deg, #f4f5fa 0%, #e9ecf6 100%);
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .rsvpCard {
@@ -15,7 +15,7 @@
   background: #ffffff;
   border-radius: 18px;
   padding: 32px 28px 28px;
-  box-shadow: 0 12px 40px rgba(27, 42, 78, 0.12);
+  box-shadow: 0 12px 40px rgba(17, 17, 17, 0.12);
   text-align: center;
 }
 
@@ -37,6 +37,16 @@
   height: 130px;
   object-fit: cover;
   object-position: center;
+  border-radius: 14px;
+}
+
+/* CaratLane x Ratnam Enterprise banner (702x261, purple background). */
+.rsvpCard__logo--banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: 14px;
 }
 
@@ -76,7 +86,7 @@
   height: 38px;
   margin: 0 auto 6px;
   border: 4px solid #e3e6f2;
-  border-top-color: #1b2a4e;
+  border-top-color: #111111;
   border-radius: 50%;
   animation: rsvpSpin 0.8s linear infinite;
 }
@@ -106,7 +116,7 @@
   margin: 0;
   font-size: 14.5px;
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
 }
 .rsvpCard__sub {
   display: block;
@@ -119,7 +129,7 @@
 .rsvpCard__link {
   display: inline-block;
   margin-bottom: 16px;
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 600;
   font-size: 14px;
   text-decoration: underline;
@@ -138,7 +148,7 @@
 .rsvpCard__switch button {
   background: #ffffff;
   border: 1px solid #c9cde0;
-  color: #1b2a4e;
+  color: #111111;
   border-radius: 999px;
   padding: 8px 18px;
   font-size: 13px;

@@ -12,11 +12,11 @@
      and link across the dashboard pages should reference these
      instead of each file having its own one-off blue/teal/purple, so
      changing the brand color means editing only these five lines. */
-  --admin-accent: #4A90C2;
-  --admin-accent-strong: #2F6F9E;
-  --admin-accent-dark: #0B2A44;
-  --admin-accent-gradient: linear-gradient(135deg, #2F6F9E, #0B2A44);
-  --admin-focus-ring: rgba(74, 144, 194, 0.35);
+  --admin-accent: #f08020;
+  --admin-accent-strong: #e0700f;
+  --admin-accent-dark: #a84f00;
+  --admin-accent-gradient: linear-gradient(135deg, #e0700f, #a84f00);
+  --admin-focus-ring: rgba(240, 128, 32, 0.35);
 }
 
 @font-face {
@@ -119,10 +119,10 @@ body .rdp {
   --cb-radius: 5px;
   --cb-border: #9aa5b4;
   --cb-bg: #ffffff;
-  --cb-hover-border: var(--admin-accent, #4A90C2);
-  --cb-checked-bg: var(--admin-accent, #4A90C2);
-  --cb-checked-border: var(--admin-accent, #4A90C2);
-  --cb-ring: var(--admin-focus-ring, rgba(74, 144, 194, 0.35));
+  --cb-hover-border: var(--admin-accent, #f08020);
+  --cb-checked-bg: var(--admin-accent, #f08020);
+  --cb-checked-border: var(--admin-accent, #f08020);
+  --cb-ring: var(--admin-focus-ring, rgba(240, 128, 32, 0.35));
 }
 
 input[type="checkbox"]:not(.PrivateSwitchBase-input) {

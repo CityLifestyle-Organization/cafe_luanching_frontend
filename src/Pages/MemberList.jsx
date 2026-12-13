@@ -10,6 +10,7 @@ import {
   FaSortDown,
   FaTrash,
   FaDownload,
+  FaSync,
 } from "react-icons/fa";
 
 import CommonListLayout from "../Components/CommonListLayout";
@@ -34,6 +35,7 @@ import {
   bulkDeleteMembersApi,
   exportMembersApi,
   exportMembersExcelApi,
+  syncContactsApi,
 } from "../services/memberService";
 import { confirmDialog } from "../utilits/appSwal";
 import { removeBlockApi } from "../services/blocklistService";
@@ -61,6 +63,17 @@ const MOVED_TABS = [
   { value: "blocked", label: "Blocked", countKey: "blocked", tone: "blocked" },
 ];
 
+// Where the contact comes from. A number that is in two apps shows under both.
+// This app = Cafe Launching.
+const SELF_SOURCE = "cafe";
+const SOURCE_TABS = [
+  { value: "", label: "All", countKey: "all", tone: "all" },
+  { value: "cafe", label: "Cafe Launching", countKey: "cafe", tone: "approved" },
+  { value: "cl", label: "City Lifestyle", countKey: "cl", tone: "hamper" },
+  { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
+];
+const SOURCE_LABEL = { cl: "City Lifestyle", lr: "Let's Run", cafe: "Cafe Launching" };
+
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
   { value: "", label: "All", countKey: "needsFix", tone: "all" },
@@ -85,6 +98,9 @@ export default function MemberList() {
   const [professionFilter, setProfessionFilter] = useState("");
   const [referenceFilter, setReferenceFilter] = useState([]);
   const [movedFilter, setMovedFilter] = useState("");
+  const [sourceFilter, setSourceFilter] = useState("");
+  const [connected, setConnected] = useState({});
+  const [syncing, setSyncing] = useState(false);
   const [fixType, setFixType] = useState(""); // "" | "invalid" | "duplicate" (Needs Fix tab only)
   const [bulkBusy, setBulkBusy] = useState(false);
   const [professions, setProfessions] = useState([]);
@@ -123,13 +139,14 @@ export default function MemberList() {
           ? undefined
           : referenceFilter.join("|"),
       moved: movedFilter || undefined,
+      source: sourceFilter || undefined,
       fixType: movedFilter === "needsFix" && fixType ? fixType : undefined,
       // The header Event dropdown only decides which Guest List "In Guest List"
       // looks at. Every member is still listed in "All" (data is common).
       // Default entry = no eventId: every running event counts.
       eventId: selectedEventId || undefined,
     }),
-    [search, professionFilter, referenceFilter, references, movedFilter, fixType, selectedEventId]
+    [search, professionFilter, referenceFilter, references, movedFilter, sourceFilter, fixType, selectedEventId]
   );
 
   // Debounced search box.
@@ -229,6 +246,7 @@ export default function MemberList() {
         if (cancelled) return;
         setMembers(res.data || []);
         if (res.counts) setCounts(res.counts);
+        if (res.connected) setConnected(res.connected);
         setTotal(res.pagination?.total || 0);
         setTotalPages(res.pagination?.totalPages || 1);
       } catch {
@@ -433,6 +451,20 @@ export default function MemberList() {
 
   // Excel export of whatever is on screen: current tab + fixType + search +
   // profession + reference. If rows are ticked by hand, only those are exported.
+  const handleSyncContacts = async () => {
+    if (syncing) return;
+    setSyncing(true);
+    try {
+      const res = await syncContactsApi();
+      showSuccess(res?.message || "Contacts synced.");
+      setRefreshKey((k) => k + 1);
+    } catch (err) {
+      showError(getErrorText(err, "Unable to sync the other contact books."));
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   const [exporting, setExporting] = useState(false);
   const handleExportExcel = async () => {
     if (!total || exporting) return;
@@ -510,6 +542,24 @@ export default function MemberList() {
           </>
         ),
       }),
+      // Where the contact comes from. Both tags when the number is in both.
+      {
+        key: "sources",
+        label: "Source",
+        sortable: false,
+        render: (m) => {
+          const tags = m.sources && m.sources.length ? m.sources : ["cl"];
+          return (
+            <span className="memberPage__tags">
+              {tags.map((t) => (
+                <span key={t} className={`memberPage__tag memberPage__tag--${t}`}>
+                  {SOURCE_LABEL[t] || t}
+                </span>
+              ))}
+            </span>
+          );
+        },
+      },
       {
         key: "memberStatus",
         label: "Status",
@@ -763,6 +813,12 @@ export default function MemberList() {
         <>
           {isImportOpen && (
             <ImportMembersModal
+              defaultSource={SELF_SOURCE}
+              sources={SOURCE_TABS.filter((t) => t.value).map((t) => ({
+                value: t.value,
+                label: t.label,
+                disabled: t.value !== SELF_SOURCE && connected[t.value] === false,
+              }))}
               onClose={() => setIsImportOpen(false)}
               onSuccess={() => setRefreshKey((k) => k + 1)}
             />
@@ -842,11 +898,45 @@ export default function MemberList() {
               <FaFileExcel />
               Import Excel / CSV
             </button>
+
+            {Object.entries(connected).some(([k, v]) => k !== SELF_SOURCE && v) && (
+              <button
+                type="button"
+                className="contactPage__createButton"
+                onClick={handleSyncContacts}
+                disabled={syncing}
+              >
+                <FaSync />
+                {syncing ? "Syncing..." : "Sync Contacts"}
+              </button>
+            )}
           </div>
         }
       />
 
       <div className="contactPage__tableCard appCard">
+        {/* Source: All / City Lifestyle / Let's Run / Cafe Launching */}
+        <div className="contactPage__statusTabs" role="tablist" aria-label="Source">
+          {SOURCE_TABS.map((tab) => (
+            <button
+              key={tab.countKey}
+              type="button"
+              role="tab"
+              aria-selected={sourceFilter === tab.value}
+              className={`contactPage__statusTab contactPage__statusTab--${tab.tone} ${
+                sourceFilter === tab.value ? "contactPage__statusTabActive" : ""
+              }`}
+              onClick={() => {
+                setSourceFilter(tab.value);
+                setCurrentPage(1);
+              }}
+            >
+              {tab.label}
+              <span className="contactPage__statusTabCount">{counts[tab.countKey] ?? 0}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="contactPage__statusTabs" role="tablist">
           {MOVED_TABS.map((tab) => (
             <button

@@ -52,7 +52,7 @@
 }
 
 .contactDetailsTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
   margin: 0;
@@ -74,7 +74,7 @@
 
 .contactDetailsCloseIconButton:hover {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .contactDetailsProfileSection {
@@ -91,7 +91,7 @@
 }
 
 .contactDetailsProfileName {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 18px;
   font-weight: 700;
 }
@@ -142,7 +142,7 @@
 }
 
 .contactDetailsValue {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 600;
   word-break: break-word;
 }

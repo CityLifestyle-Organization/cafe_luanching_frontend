@@ -36,7 +36,7 @@
 
 .importContacts__title {
   margin: 0;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 20px;
   font-weight: 700;
 }
@@ -99,7 +99,7 @@
 }
 
 .importContacts__columns code {
-  background: #eaf0ff;
+  background: #fff1e3;
   color: #2a4a9a;
   padding: 1px 6px;
   border-radius: 5px;
@@ -109,7 +109,7 @@
 .importContacts__label {
   display: block;
   margin: 16px 0 8px;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 13px;
   font-weight: 600;
 }
@@ -137,7 +137,7 @@
 
 .importContacts__segmentBtn strong {
   font-size: 14px;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .importContacts__segmentBtn span {
@@ -180,7 +180,7 @@
 }
 
 .importContacts__fileName {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 14px;
   font-weight: 600;
   word-break: break-all;
@@ -220,7 +220,7 @@
   font-weight: 600;
 }
 
-.importContacts__chip--total { background: #eef0f6; color: #1b2a4e; }
+.importContacts__chip--total { background: #eef0f6; color: #111111; }
 .importContacts__chip--ok { background: #e8f8ee; color: #1a9b4b; }
 .importContacts__chip--dup { background: #fff4e5; color: #b36a00; }
 .importContacts__chip--fail { background: #fdecec; color: #d63a3a; }

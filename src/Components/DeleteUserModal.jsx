@@ -36,7 +36,7 @@ export default function DeleteUserModal({
 
         <h2 className="userDelete__title">Are you sure!</h2>
 
-        <p className="userDelete__message" style={{ color: "#1b2a4e" }}>
+        <p className="userDelete__message" style={{ color: "#111111" }}>
           you want to delete  <span className="userDelete__highlight" style={{ color: "#e0331e" }}>
             {userName}
           </span>{" "} {entityLabel}?

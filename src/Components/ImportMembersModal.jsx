@@ -136,9 +136,11 @@ function ProblemTabs({ problems, tall = false }) {
  * The invalid / duplicate rows are listed separately and can be downloaded
  * as a report.
  */
-export default function ImportMembersModal({ onClose, onSuccess }) {
+export default function ImportMembersModal({ onClose, onSuccess, sources = [], defaultSource = "" }) {
   const fileInputRef = useRef(null);
 
+  // Which app the imported contacts belong to (they are saved in THAT app's Contact Book).
+  const [source, setSource] = useState(defaultSource);
   const [file, setFile] = useState(null);
   const [fileError, setFileError] = useState("");
   const [checking, setChecking] = useState(false);
@@ -150,7 +152,7 @@ export default function ImportMembersModal({ onClose, onSuccess }) {
     setChecking(true);
     setCheck(null);
     try {
-      const res = await importMembersApi(selected, { dryRun: true });
+      const res = await importMembersApi(selected, { dryRun: true, source });
       setCheck(res?.data || null);
     } catch (err) {
       setFileError(getErrorText(err, "Could not check the file."));
@@ -189,7 +191,7 @@ export default function ImportMembersModal({ onClose, onSuccess }) {
 
     setImporting(true);
     try {
-      const res = await importMembersApi(file, { mode });
+      const res = await importMembersApi(file, { mode, source });
       const data = res?.data || {};
       setResult(data);
 
@@ -253,6 +255,33 @@ export default function ImportMembersModal({ onClose, onSuccess }) {
               <code>Spouse Name</code>, <code>Spouse Mobile</code>,{" "}
               <code>Spouse Instagram Link</code>, <code>Spouse Profession</code>.
             </p>
+
+            {sources.length > 0 && (
+              <>
+                <label className="importContacts__label" htmlFor="import-source">
+                  Source (which contact book are these contacts for?)
+                </label>
+                <select
+                  id="import-source"
+                  value={source}
+                  onChange={(e) => setSource(e.target.value)}
+                  disabled={importing}
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid #d5d9e4", fontSize: 14, marginBottom: 12 }}
+                >
+                  {sources.map((o) => (
+                    <option key={o.value} value={o.value} disabled={o.disabled}>
+                      {o.label}
+                      {o.disabled ? " (not connected)" : ""}
+                    </option>
+                  ))}
+                </select>
+                <p className="importContacts__hint" style={{ marginTop: 0 }}>
+                  {source === defaultSource
+                    ? "Saved in this Contact Book."
+                    : `Saved in the ${(sources.find((o) => o.value === source) || {}).label || ""} Contact Book (and shown here with its tag).`}
+                </p>
+              </>
+            )}
 
             <div className="importContacts__drop" onClick={() => fileInputRef.current?.click()}>
               <FaFileExcel className="importContacts__dropIcon" />

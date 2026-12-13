@@ -22,7 +22,7 @@
 }
 
 .bookingPage-title {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 24px;
   font-weight: 800;
   margin: 0 0 4px 0;
@@ -169,7 +169,7 @@
   border: 1px solid #e9eaee;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   background-color: #ffffff;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -191,7 +191,7 @@
 }
 
 .bookingPage-statusSelect {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 500;
 }
 
@@ -263,7 +263,7 @@
   background-color: #f2f3f6;
   border-radius: 8px;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   outline: none;
   cursor: pointer;
   min-width: 90px;
@@ -290,7 +290,7 @@
   background: transparent;
   outline: none;
   font-size: 13.5px;
-  color: #1b2a4e;
+  color: #111111;
   width: 100%;
 }
 
@@ -405,7 +405,7 @@
 
 .bookingPage-stateRetryBtn {
   background-color: #f2f3f6;
-  color: #1b2a4e;
+  color: #111111;
   border: none;
   border-radius: 8px;
   padding: 8px 20px;
@@ -421,19 +421,19 @@
 
 .bookingPage-nameCell {
   font-weight: 600;
-  color: #1b2a4e;
+  color: #111111;
   white-space: nowrap;
 }
 
 .bookingPage-eventCell {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 600;
   max-width: 220px;
   white-space: normal;
 }
 
 .bookingPage-createdCell {
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 600;
   line-height: 1.5;
   white-space: nowrap;
@@ -527,12 +527,12 @@
 
 .bookingPage-totalLabel {
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .bookingPage-totalValue {
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .bookingPage-footerRow {

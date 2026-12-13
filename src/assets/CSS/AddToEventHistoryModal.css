@@ -47,7 +47,7 @@
 
 .addHistory__title {
   margin: 0;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 800;
 }
@@ -133,7 +133,7 @@
 }
 
 .addHistory__statValue {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 26px;
   font-weight: 800;
   line-height: 1.1;
@@ -162,7 +162,7 @@
 }
 
 .addHistory__details strong {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .addHistory__note {
@@ -194,7 +194,7 @@
 }
 
 .addHistory__btn--primary {
-  background: var(--admin-accent, #5a93c7);
+  background: var(--admin-accent, #f08020);
   color: #ffffff;
 }
 

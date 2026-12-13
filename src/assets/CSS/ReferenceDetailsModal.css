@@ -34,7 +34,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .refModal__sub {
@@ -44,7 +44,7 @@
 }
 
 .refModal__sub strong {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .refModal__close {
@@ -57,7 +57,7 @@
 }
 
 .refModal__close:hover {
-  color: #1b2a4e;
+  color: #111111;
 }
 
 .refModal__body {
@@ -92,7 +92,7 @@
 
 .refModal__edition {
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -143,7 +143,7 @@
 .refModal__doneBtn {
   border: 1px solid #d5d9e6;
   background: #ffffff;
-  color: #1b2a4e;
+  color: #111111;
   font-weight: 600;
   padding: 8px 18px;
   border-radius: 8px;

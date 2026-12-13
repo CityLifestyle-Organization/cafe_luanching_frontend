@@ -30,7 +30,7 @@
   border-radius: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: #1b2a4e;
+  color: #111111;
   cursor: pointer;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -42,8 +42,8 @@
 .globalEventSelect__trigger.is-open,
 .globalEventSelect__trigger:focus-visible {
   outline: none;
-  border-color: var(--admin-accent, #4a90c2);
-  box-shadow: 0 0 0 3px rgba(74, 144, 194, 0.18);
+  border-color: var(--admin-accent, #f08020);
+  box-shadow: 0 0 0 3px rgba(240, 128, 32, 0.18);
 }
 
 .globalEventSelect__value {
@@ -78,7 +78,7 @@
   background: #fff;
   border: 1px solid #e6e9f2;
   border-radius: 12px;
-  box-shadow: 0 14px 36px rgba(27, 42, 78, 0.16);
+  box-shadow: 0 14px 36px rgba(17, 17, 17, 0.16);
   animation: globalEventSelectIn 0.15s ease;
 }
 
@@ -111,7 +111,7 @@
 
 .globalEventSelect__option.is-selected {
   background: #eaf3fb;
-  color: var(--admin-accent, #4a90c2);
+  color: var(--admin-accent, #f08020);
   font-weight: 600;
 }
 

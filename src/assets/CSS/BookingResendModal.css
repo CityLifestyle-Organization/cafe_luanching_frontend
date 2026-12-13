@@ -54,7 +54,7 @@
 }
 
 .bookingResendTitle {
-  color: #1b2a4e;
+  color: #111111;
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 22px 0;
@@ -70,7 +70,7 @@
 .bookingResendMobile {
   display: block;
   font-weight: 700;
-  color: #1b2a4e;
+  color: #111111;
   font-size: 15px;
   margin: 0 0 28px 0;
 }
