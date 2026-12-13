@@ -89,3 +89,27 @@
   border-radius: 8px;
   border: 1px solid #e3e5ec;
 }
+
+/* ===== Responsive ===== */
+/* Keep the columns readable: on a phone the table scrolls sideways (its wrapper
+   has overflow-x: auto) instead of squeezing every column. */
+.iqr__table { min-width: 640px; }
+.iqr__table th,
+.iqr__table td { white-space: nowrap; }
+.iqr__table td:has(.iqr__error) { white-space: normal; min-width: 180px; }
+.iqr__pager { flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .iqr__toolbar { gap: 8px; }
+  .iqr__search { flex: 1 1 100%; max-width: 100%; }
+  .iqr__toolbar .contactPage__createButton { flex: 1 1 calc(50% - 8px); }
+  .iqr__tab { padding: 6px 12px; }
+  .iqr__pager { justify-content: space-between; }
+}
+
+@media (max-width: 480px) {
+  .iqr__toolbar .contactPage__createButton { flex: 1 1 100%; }
+  .iqr__table { font-size: 13px; }
+  .iqr__table th,
+  .iqr__table td { padding: 8px 10px; }
+}

@@ -26,6 +26,7 @@
 }
 
 .dashboardPage .dashSection--crew,
+.dashboardPage .dashSection--invite,
 .dashboardPage .dashSection--run {
   grid-column: 1 / -1;
 }
@@ -37,6 +38,7 @@
   .dashboardPage .dashSection--quantity,
   .dashboardPage .dashSection--attendance,
   .dashboardPage .dashSection--crew,
+  .dashboardPage .dashSection--invite,
   .dashboardPage .dashSection--run {
     grid-column: 1 / -1;
   }

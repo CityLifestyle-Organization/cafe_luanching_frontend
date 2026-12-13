@@ -213,6 +213,38 @@ export default function DashboardPage() {
     [dashboardData]
   );
 
+  // Invitation QR Cards - card + unique QR sent on WhatsApp, scanned in the app's
+  // "Invitation" tab (people count = radio 1-5 chosen by the gate staff).
+  const inviteCards = useMemo(
+    () => [
+      {
+        key: "inviteSent",
+        title: "QR Cards Sent",
+        amountValue: String(dashboardData?.invite?.sent ?? 0),
+        infoText: "Invitation QR Cards that were sent to guests on WhatsApp.",
+      },
+      {
+        key: "inviteScanned",
+        title: "QR Cards Scanned",
+        amountValue: String(dashboardData?.invite?.scanned ?? 0),
+        infoText: "Invitation QR Cards scanned at the gate (Invitation tab of the scanner app).",
+      },
+      {
+        key: "invitePeople",
+        title: "People Entered",
+        amountValue: String(dashboardData?.invite?.people ?? 0),
+        infoText: "Total people who came in on the scanned Invitation QR Cards (the 1 to 5 number chosen at the gate).",
+      },
+      {
+        key: "inviteNotScanned",
+        title: "Not Scanned Yet",
+        amountValue: String(dashboardData?.invite?.notScanned ?? 0),
+        infoText: "Invitation QR Cards that were sent but have not been scanned yet.",
+      },
+    ],
+    [dashboardData]
+  );
+
   const sections = [
     {
       key: "booking",
@@ -255,6 +287,14 @@ export default function DashboardPage() {
       linkLabel: "View Crew",
       cards: crewCards,
     },
+    {
+      key: "invite",
+      title: "Invitation QR Cards",
+      subtitle: "Card + unique QR scanned at the gate",
+      to: "/invite-qr-cards",
+      linkLabel: "View QR Cards",
+      cards: inviteCards,
+    },
   ];
 
   return (
@@ -290,7 +330,7 @@ export default function DashboardPage() {
                   <div className="skeletonBlock skeletonRow" style={{ marginTop: 14 }} />
                 </section>
                 <div className="dashSections">
-                  {["booking", "quantity", "entry", "attendance", "crew"].map((k) => (
+                  {["booking", "quantity", "entry", "attendance", "crew", "invite"].map((k) => (
                     <section className={`dashSection dashSection--${k}`} key={k}>
                       <DashboardCardSkeleton />
                     </section>

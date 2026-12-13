@@ -372,6 +372,7 @@
 }
 
 .dashSection--crew,
+.dashSection--invite,
 .dashSection--run {
   grid-column: 1 / -1;
 }
@@ -383,6 +384,7 @@
   .dashSection--quantity,
   .dashSection--attendance,
   .dashSection--crew,
+  .dashSection--invite,
   .dashSection--run {
     grid-column: 1 / -1;
   }
