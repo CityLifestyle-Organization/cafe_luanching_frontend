@@ -4,16 +4,22 @@ import publicApi from "../api/publicApi";
 // Uses publicApi (no auth header, no "401 -> go to login" redirect).
 
 // Category dropdown: [{ _id, name }]
-export const getPublicCategoriesApi = async () => {
-  const response = await publicApi.get("/public/contact/categories");
+// `form` = "creator" for the /creator page (its only category is "Creator").
+export const getPublicCategoriesApi = async (form = "") => {
+  const response = await publicApi.get("/public/contact/categories", {
+    params: form ? { form } : undefined,
+  });
   return response.data;
 };
 
 // `formData` is the same multipart FormData the admin form builds.
 // `linkToken` = the token of a "Share Form Link" (counts one place on it).
-export const submitPublicContactApi = async (formData, linkToken = "") => {
+export const submitPublicContactApi = async (formData, linkToken = "", form = "") => {
+  const params = {};
+  if (linkToken) params.link = linkToken;
+  if (form) params.form = form;
   const response = await publicApi.post("/public/contact", formData, {
-    params: linkToken ? { link: linkToken } : undefined,
+    params: Object.keys(params).length ? params : undefined,
   });
   return response.data;
 };

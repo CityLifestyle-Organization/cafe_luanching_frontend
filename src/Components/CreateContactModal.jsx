@@ -84,6 +84,9 @@ export default function CreateContactModal({
   // true = the PUBLIC page at /city-lifestyle: no login, shown as a normal
   // page (not a popup), saved through the public API, no admin lists refreshed.
   publicMode = false,
+  // true = the /creator page (needs publicMode too): category is always
+  // "Creator", no Entry Type, Instagram Link + Profile Photo are compulsory.
+  creatorMode = false,
   // Public page opened from a "Share Form Link": { token, name, remaining }.
   // The link's name is the Reference (locked), and every submit takes one
   // place on the link.
@@ -116,10 +119,10 @@ export default function CreateContactModal({
 
   useEffect(() => {
     if (!publicMode) return;
-    getPublicCategoriesApi()
+    getPublicCategoriesApi(creatorMode ? "creator" : "")
       .then((res) => setPublicCategories(res?.data || []))
       .catch(() => showError("Unable to load categories. Please refresh the page."));
-  }, [publicMode]);
+  }, [publicMode, creatorMode]);
 
   const [formData, setFormData] = useState(EMPTY_FORM);
 
@@ -465,7 +468,8 @@ export default function CreateContactModal({
         "Enter a valid 10-digit WhatsApp number (with or without 91).";
     }
 
-    if (req && !formData.area.trim()) {
+    // /creator page: Area and Reference are not compulsory.
+    if (req && !creatorMode && !formData.area.trim()) {
       errors.area = "Area is required.";
     }
 
@@ -485,6 +489,7 @@ export default function CreateContactModal({
 
     // Instagram is OPTIONAL, but when filled it must be a profile LINK -
     // a plain name is rejected. Photos are optional too.
+    // /creator page: Instagram Link and Profile Photo are optional too.
     const instagramError = instagramLinkError(formData.instagramId);
     if (instagramError) errors.instagramId = instagramError;
 
@@ -535,7 +540,7 @@ export default function CreateContactModal({
       }
     }
 
-    if (req && resolvePendingReferences().length === 0) {
+    if (req && !creatorMode && resolvePendingReferences().length === 0) {
       errors.references = "At least one Reference is required.";
     }
 
@@ -548,6 +553,7 @@ export default function CreateContactModal({
       companyCategory: errors.companyCategory,
       area: errors.area,
       instagramId: errors.instagramId,
+      profilePhoto: errors.profilePhoto,
       spouseInstagramId: errors.spouseInstagramId,
       relationship: errors.relationship,
       entryType: errors.entryType,
@@ -601,6 +607,12 @@ export default function CreateContactModal({
       spouseInstagramId: isCouple ? formData.spouseInstagramId.trim() : "",
       profession: formData.profession.trim(),
     };
+
+    // /creator page has no Entry Type: the server saves it as Single.
+    if (creatorMode) {
+      delete fields.entryType;
+      delete fields.persons;
+    }
 
     // Relationship / spouse details are not part of the form while
     // SHOW_SPOUSE_FIELDS is off: leave them out so a saved Couple contact keeps
@@ -657,7 +669,7 @@ export default function CreateContactModal({
       setPublicSaving(true);
       setSubmitError("");
       try {
-        await submitPublicContactApi(payload, formLink?.token);
+        await submitPublicContactApi(payload, formLink?.token, creatorMode ? "creator" : "");
         setSubmitted(true);
         if (onLinkSubmitted) onLinkSubmitted();
       } catch (err) {
@@ -782,11 +794,14 @@ export default function CreateContactModal({
             Thank you{formData.fullName.trim() ? `, ${formData.fullName.trim().split(" ")[0]}` : ""}!
           </h2>
           <p>Your details have been received successfully.</p>
-          <p className="publicContactThanksNote">
-            Our team will review your submission and get back to you shortly to let you know
-            whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
-            on the WhatsApp number you have provided.
-          </p>
+          {/* /creator page: only "Your details have been received successfully." */}
+          {!creatorMode && (
+            <p className="publicContactThanksNote">
+              Our team will review your submission and get back to you shortly to let you know
+              whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
+              on the WhatsApp number you have provided.
+            </p>
+          )}
           <button
             type="button"
             className="contactModalCreateButton"
@@ -816,6 +831,8 @@ export default function CreateContactModal({
         className={`createContactModal${publicMode ? " publicContactCard" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* /creator page: no "REQUEST YOUR INVITE" title */}
+        {!creatorMode && (
         <div className="contactModalHeader">
           {publicMode && (
             <div className="contactModalBadge" aria-hidden="true">&#9733;</div>
@@ -838,6 +855,7 @@ export default function CreateContactModal({
             </button>
           )}
         </div>
+        )}
 
         {/* Honeypot: hidden from people, bots fill it. */}
         {publicMode && (
@@ -971,7 +989,7 @@ export default function CreateContactModal({
 
           <div className="contactFieldGroup">
             <label className="contactFieldLabel">
-              Area {!isEditMode && <span className="contactRequired">*</span>}
+              Area {!isEditMode && !creatorMode && <span className="contactRequired">*</span>}
             </label>
             <input
               type="text"
@@ -1050,6 +1068,7 @@ export default function CreateContactModal({
             </div>
           )}
 
+          {!creatorMode && (
           <div className="contactFieldGroup contactFieldGroupFull">
             <label className="contactFieldLabel">
               Entry Type {!isEditMode && <span className="contactRequired">*</span>}
@@ -1072,8 +1091,9 @@ export default function CreateContactModal({
               <p className="contactFieldError">{formErrors.entryType}</p>
             )}
           </div>
+          )}
 
-          {formData.entryType === "Manual" && (
+          {!creatorMode && formData.entryType === "Manual" && (
             <div className="contactFieldGroup contactFieldGroupFull">
               <label className="contactFieldLabel">
                 Persons <span className="contactRequired">*</span>
@@ -1227,7 +1247,7 @@ export default function CreateContactModal({
 
           <div className="contactFieldGroup contactFieldGroupFull">
             <label className="contactFieldLabel">
-              Reference {!isEditMode && <span className="contactRequired">*</span>}
+              Reference {!isEditMode && !creatorMode && <span className="contactRequired">*</span>}
             </label>
             {!formLink && (
               <div className="referenceInputRow">

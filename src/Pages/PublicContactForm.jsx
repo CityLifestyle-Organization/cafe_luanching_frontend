@@ -62,9 +62,11 @@ const renderNextEventCard = () => (
   </div>
 );
 
-export default function PublicContactForm() {
+// `creator` = the /creator page: the same form and design, but it is always open
+// and never uses a share link (?link=...).
+export default function PublicContactForm({ creator = false }) {
   const [searchParams] = useSearchParams();
-  const token = (searchParams.get("link") || "").trim();
+  const token = creator ? "" : (searchParams.get("link") || "").trim();
 
   const [linkInfo, setLinkInfo] = useState(null);
   const [linkLoading, setLinkLoading] = useState(Boolean(token));
@@ -74,12 +76,12 @@ export default function PublicContactForm() {
   const [plainOpen, setPlainOpen] = useState(null);
 
   useEffect(() => {
-    if (token) return;
+    if (token || creator) return;
     getPublicFormStatusApi()
       .then((res) => setPlainOpen(res?.data?.open !== false))
       // If the status cannot be read, show the form: the server still refuses it when closed.
       .catch(() => setPlainOpen(true));
-  }, [token]);
+  }, [token, creator]);
 
   const loadLink = useCallback(async () => {
     if (!token) return;
@@ -99,6 +101,10 @@ export default function PublicContactForm() {
   }, [loadLink]);
 
   const renderBody = () => {
+    if (creator) {
+      return <CreateContactModal publicMode creatorMode onClose={() => {}} />;
+    }
+
     if (!token) {
       if (plainOpen === null) return <p className="cityFormLinkNote">Loading...</p>;
       return plainOpen
@@ -171,10 +177,13 @@ export default function PublicContactForm() {
           alt="Achieve - create it, achieve it"
           className="cityFormLogo"
         />
-        <div className="cityFormParv">
-          <span className="cityFormParvHindi">पर्व</span>
-          <span className="cityFormParvBy">BY CITY TOPPERS</span>
-        </div>
+        {/* /creator page: no "पर्व BY CITY TOPPERS" */}
+        {!creator && (
+          <div className="cityFormParv">
+            <span className="cityFormParvHindi">पर्व</span>
+            <span className="cityFormParvBy">BY CITY TOPPERS</span>
+          </div>
+        )}
       </header>
 
       <section className="cityFormHero">
@@ -182,6 +191,8 @@ export default function PublicContactForm() {
         <span className="cityFormHeroShade" aria-hidden="true" />
       </section>
 
+      {/* /creator page: no tagline / about text under the banner */}
+      {!creator && (
       <section className="cityFormTagline">
         <ul className="cityFormTags">
           <li>🎶 AMBITION·</li>
@@ -194,6 +205,7 @@ export default function PublicContactForm() {
           alliances, and ignite the next chapter of innovation.
         </p>
       </section>
+      )}
 
       <main className="cityFormBody">
         {renderBody()}
