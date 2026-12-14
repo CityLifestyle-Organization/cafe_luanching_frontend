@@ -64,15 +64,16 @@ const MOVED_TABS = [
 ];
 
 // Where the contact comes from. A number that is in two apps shows under both.
-// This app = Achieve (earlier called Cafe Launching). "City Lifestyle" is now shown as "Parv".
+// This app's own source ("cafe", earlier Cafe Launching / Achieve) is now shown as "City Lifestyle";
+// the old "cl" source is shown as "Parv".
 const SELF_SOURCE = "cafe";
 const SOURCE_TABS = [
   { value: "", label: "All", countKey: "all", tone: "all" },
-  { value: "cafe", label: "Achieve", countKey: "cafe", tone: "approved" },
+  { value: "cafe", label: "City Lifestyle", countKey: "cafe", tone: "clife" },
   { value: "cl", label: "Parv", countKey: "cl", tone: "hamper" },
   { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
 ];
-const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve" };
+const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "City Lifestyle" };
 
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
@@ -915,7 +916,7 @@ export default function MemberList() {
       />
 
       <div className="contactPage__tableCard appCard">
-        {/* Source: All / Achieve / Parv / Let's Run */}
+        {/* Source: All / City Lifestyle / Parv / Let's Run */}
         <div className="contactPage__statusTabs" role="tablist" aria-label="Source">
           {SOURCE_TABS.map((tab) => (
             <button

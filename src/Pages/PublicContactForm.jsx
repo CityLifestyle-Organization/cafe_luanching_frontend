@@ -1,4 +1,6 @@
 import achieveLogo from "../assets/images/logo/achieve-logo-light.png";
+import cityLifestyleLogo from "../assets/images/run/city-lifestyle-white.png";
+import creatorBanner from "../assets/images/creator/creator-banner.png";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FaCheck, FaExclamation, FaLock, FaCalendarCheck } from "react-icons/fa";
@@ -172,9 +174,10 @@ export default function PublicContactForm({ creator = false }) {
   return (
     <div className="cityForm">
       <header className="cityFormHeader">
+        {/* /creator page: City Lifestyle logo */}
         <img
-          src={cityToppersLogo}
-          alt="Achieve - create it, achieve it"
+          src={creator ? cityLifestyleLogo : cityToppersLogo}
+          alt={creator ? "City Lifestyle" : "Achieve - create it, achieve it"}
           className="cityFormLogo"
         />
         {/* /creator page: no "पर्व BY CITY TOPPERS" */}
@@ -186,9 +189,13 @@ export default function PublicContactForm({ creator = false }) {
         )}
       </header>
 
-      <section className="cityFormHero">
-        <img src={parvHero} alt="Parv by City Toppers gathering" />
-        <span className="cityFormHeroShade" aria-hidden="true" />
+      {/* /creator page: "Calling all Content Creators" banner (no dark shade) */}
+      <section className={`cityFormHero${creator ? " cityFormHero--creator" : ""}`}>
+        <img
+          src={creator ? creatorBanner : parvHero}
+          alt={creator ? "Calling all content creators - freelance with City Lifestyle" : "Parv by City Toppers gathering"}
+        />
+        {!creator && <span className="cityFormHeroShade" aria-hidden="true" />}
       </section>
 
       {/* /creator page: no tagline / about text under the banner */}

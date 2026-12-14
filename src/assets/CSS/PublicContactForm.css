@@ -69,6 +69,12 @@
   object-fit: cover;
 }
 
+/* /creator page: show the full banner, uncropped */
+.cityFormHero--creator img {
+  max-height: none;
+  object-fit: contain;
+}
+
 .cityFormTagline {
   display: flex;
   align-items: center;

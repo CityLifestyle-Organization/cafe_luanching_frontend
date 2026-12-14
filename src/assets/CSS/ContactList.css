@@ -786,6 +786,7 @@
 .contactPage__statusTab--all::before { background: #6c7a99; }
 .contactPage__statusTab--pending::before { background: #f0a020; }
 .contactPage__statusTab--approved::before { background: #25b562; }
+.contactPage__statusTab--clife::before { background: #1f6fd6; }
 .contactPage__statusTab--rejected::before { background: #e5484d; }
 .contactPage__statusTab--passCancelled::before { background: #8e44ad; }
 .contactPage__statusTab--duplicate::before { background: #f59e0b; }
