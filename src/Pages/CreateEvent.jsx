@@ -421,6 +421,23 @@ export default function CreateEvent() {
     setOpenMessages((prev) => ({ ...prev, [prefix]: !prev[prefix] }));
   }, []);
   const [existingImages, setExistingImages] = useState({});
+
+  // Template Variables boxes: the variable chips above them add their word to the box the
+  // admin touched last (`varsField` = that form field, e.g. "waInvitationVars").
+  const [varsField, setVarsField] = useState("");
+  const addVarKey = useCallback(
+    (key) => {
+      if (!varsField) {
+        showError("Click inside a Template Variables box first, then click the word you want to add.");
+        return;
+      }
+      setFormData((prev) => {
+        const current = String(prev[varsField] || "").trim().replace(/,\s*$/, "");
+        return { ...prev, [varsField]: current ? `${current}, ${key}` : key };
+      });
+    },
+    [varsField]
+  );
   const handleImageEdit = useCallback((key, next) => {
     setImageEdits((prev) => ({ ...prev, [key]: next }));
   }, []);
@@ -1220,9 +1237,15 @@ export default function CreateEvent() {
                   <span className="waKeys__title">Variables you can use in {"{{1}}, {{2}}"} ...</span>
                   <div className="waKeys__list">
                     {WA_VAR_KEYS.map(([key, label]) => (
-                      <code key={key} className="waKeys__chip" title={label}>
+                      <button
+                        key={key}
+                        type="button"
+                        className="waKeys__chip waKeys__chip--btn"
+                        title={`${label} - click to add it to the Template Variables box`}
+                        onClick={() => addVarKey(key)}
+                      >
                         {key}
-                      </code>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -1293,17 +1316,40 @@ export default function CreateEvent() {
                                   <label className="createEvent__label" htmlFor={`createEvent-${m.prefix}Vars`}>
                                     Template Variables
                                   </label>
-                                  <input
+                                  <textarea
                                     id={`createEvent-${m.prefix}Vars`}
-                                    type="text"
-                                    className="createEvent__input"
+                                    className="createEvent__input createEvent__varsTextarea"
+                                    rows={Math.min(8, Math.max(3, Math.ceil(String(formData[`${m.prefix}Vars`] || "").length / 55)))}
                                     placeholder={m.varsPlaceholder}
                                     value={formData[`${m.prefix}Vars`]}
-                                    onChange={handleFieldChange(`${m.prefix}Vars`)}
+                                    onFocus={() => setVarsField(`${m.prefix}Vars`)}
+                                    onChange={(e) => {
+                                      // one list on ONE line: a new line would break the list
+                                      const val = e.target.value.replace(/\s*[\r\n]+\s*/g, " ");
+                                      setFormData((prev) => ({ ...prev, [`${m.prefix}Vars`]: val }));
+                                      clearFieldError(`${m.prefix}Vars`);
+                                    }}
+                                    onKeyDown={(e) => {
+                                      if (e.key === "Enter") e.preventDefault();
+                                    }}
                                   />
                                   <small className="createEvent__hint">
-                                    What {"{{1}}, {{2}}, {{3}}"} ... of the template are, in order. Blank = default order.
+                                    Separate with commas. First word = {"{{1}}"}, second = {"{{2}}"} and so on.
+                                    Blank = default order. Click a word above to add it here.
                                   </small>
+                                  {String(formData[`${m.prefix}Vars`] || "").trim() && (
+                                    <div className="waVars__map" aria-label="Variable order">
+                                      {String(formData[`${m.prefix}Vars`])
+                                        .split(",")
+                                        .map((word) => word.trim())
+                                        .filter(Boolean)
+                                        .map((word, index) => (
+                                          <span key={`${word}-${index}`} className="waVars__pair">
+                                            <b>{`{{${index + 1}}}`}</b> {word}
+                                          </span>
+                                        ))}
+                                    </div>
+                                  )}
                                 </div>
                               )}
                             </div>

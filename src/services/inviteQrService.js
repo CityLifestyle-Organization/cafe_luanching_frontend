@@ -9,5 +9,10 @@ export const sendInviteQrApi = async (body) => (await api.post("/invite-qr/send"
 export const resetStuckInviteQrApi = async () => (await api.post("/invite-qr/reset-stuck")).data;
 
 // JPG Blob: sample card with a sample QR
-export const previewInviteQrApi = async (name) =>
-  (await api.get("/invite-qr/preview", { params: { name }, responseType: "blob" })).data;
+export const previewInviteQrApi = async (name, style = {}) =>
+  (
+    await api.get("/invite-qr/preview", {
+      params: { name, top: style.topPct, x: style.centerXPct, size: style.fontSizePct, color: style.color },
+      responseType: "blob",
+    })
+  ).data;

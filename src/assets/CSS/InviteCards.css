@@ -121,3 +121,34 @@
   background: none;
   cursor: pointer;
 }
+/* "Also send text message" tick box in the bulk bar */
+.inviteCards__withText {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #e3e6ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.inviteCards__withText input {
+  width: 16px;
+  height: 16px;
+  accent-color: #f08020;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .inviteCards__withText {
+    margin-left: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

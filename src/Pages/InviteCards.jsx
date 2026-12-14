@@ -96,6 +96,8 @@ export default function InviteCards() {
 
   const [selected, setSelected] = useState({});
   const [busy, setBusy] = useState(false);
+  // "Also send text message": the card goes first, then the text template as a 2nd message.
+  const [withText, setWithText] = useState(false);
   const [openActionMenuId, setOpenActionMenuId] = useState(null);
 
   // ----- add / edit guest popup -----
@@ -388,7 +390,7 @@ export default function InviteCards() {
     async (body, label) => {
       setOpenActionMenuId(null);
 
-      const textMode = Boolean(design?.textMode);
+      const textMode = Boolean(design?.textMode) && !withText;
 
       if (!textMode && !design?.hasDesign) {
         await noticeDialog({
@@ -403,11 +405,14 @@ export default function InviteCards() {
         title: label,
         text: textMode
           ? "The invitation message with the guest's name will be sent on WhatsApp."
+          : withText
+          ? "Your invitation card with the guest's name on it, and then the text message, will be sent on WhatsApp."
           : "Your invitation card (JPG) with the guest's name on it will be sent on WhatsApp.",
         points: [
           textMode
             ? { icon: "💬", text: "Each guest gets the approved text invitation with their name." }
             : { icon: "🖼️", text: "The card you uploaded is used for everyone, only the name changes." },
+          ...(withText ? [{ icon: "💬", text: "Each guest also gets the text message right after the card." }] : []),
           { icon: "📲", text: "Sending runs in the background - you can keep this page open." },
         ],
         confirmText: "Yes, send",
@@ -417,7 +422,7 @@ export default function InviteCards() {
 
       setBusy(true);
       try {
-        const res = await sendInviteCardsApi(body);
+        const res = await sendInviteCardsApi(withText ? { ...body, withText: true } : body);
         showSuccess(res.message);
         setSelected({});
         load();
@@ -427,7 +432,7 @@ export default function InviteCards() {
         setBusy(false);
       }
     },
-    [design?.hasDesign, design?.textMode, load]
+    [design?.hasDesign, design?.textMode, withText, load]
   );
 
   const handleDelete = useCallback(
@@ -882,6 +887,15 @@ export default function InviteCards() {
               ? `${selectedCount} selected`
               : `${sendable} guest${sendable === 1 ? "" : "s"} ready to send`}
           </span>
+
+          <label className="inviteCards__withText" title="Sends the card first, then the text message (Create / Edit Event, tab 2: Invite Cards - text only)">
+            <input
+              type="checkbox"
+              checked={withText}
+              onChange={(e) => setWithText(e.target.checked)}
+            />
+            <span>Also send text message</span>
+          </label>
 
           <div className="contactPage__bulkButtons">
             <button
