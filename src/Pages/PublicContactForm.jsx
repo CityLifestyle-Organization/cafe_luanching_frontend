@@ -29,7 +29,7 @@ const renderClosedCard = (isFull) => (
     <span className="cityFormLinkNote__icon" aria-hidden="true"><FaLock /></span>
     <h2>{isFull ? "Registrations Full" : "Registrations Closed"}</h2>
     <p className="cityFormLinkNote__lead">
-      Thank you for your interest in Parv.
+      Thank you for your interest in Achieve.
     </p>
     <p>
       {isFull
@@ -38,7 +38,7 @@ const renderClosedCard = (isFull) => (
     </p>
     <p className="cityFormLinkNote__sub">
       If you have already submitted your details, our team will contact you on your
-      WhatsApp number. For any other assistance, please reach out to the City Toppers team.
+      WhatsApp number. For any other assistance, please reach out to the Achieve team.
     </p>
   </div>
 );
@@ -50,14 +50,14 @@ const renderNextEventCard = () => (
     <span className="cityFormLinkNote__icon" aria-hidden="true"><FaCalendarCheck /></span>
     <h2>See You at the Next Event</h2>
     <p className="cityFormLinkNote__lead">
-      Thank you for your interest in Parv.
+      Thank you for your interest in Achieve.
     </p>
     <p>
       Registrations for this event are now closed. We look forward to meeting you at our next event!
     </p>
     <p className="cityFormLinkNote__sub">
       If you have already submitted your details, our team will contact you on your
-      WhatsApp number. For any other assistance, please reach out to the City Toppers team.
+      WhatsApp number. For any other assistance, please reach out to the Achieve team.
     </p>
   </div>
 );
@@ -132,7 +132,7 @@ export default function PublicContactForm() {
             <p className="cityFormLinkNote__lead">Your details have been received successfully.</p>
             <p>
               Our team will review your submission and get back to you shortly to let you know
-              whether your participation in Parv is confirmed (<b>Yes / No</b>). We will contact
+              whether your participation in Achieve is confirmed (<b>Yes / No</b>). We will contact
               you on the WhatsApp number you have provided.
             </p>
           </div>
@@ -171,14 +171,10 @@ export default function PublicContactForm() {
           alt="Achieve - create it, achieve it"
           className="cityFormLogo"
         />
-        <div className="cityFormParv">
-          <span className="cityFormParvHindi">पर्व</span>
-          <span className="cityFormParvBy">BY CITY TOPPERS</span>
-        </div>
       </header>
 
       <section className="cityFormHero">
-        <img src={parvHero} alt="Parv by City Toppers gathering" />
+        <img src={parvHero} alt="Achieve gathering" />
         <span className="cityFormHeroShade" aria-hidden="true" />
       </section>
 

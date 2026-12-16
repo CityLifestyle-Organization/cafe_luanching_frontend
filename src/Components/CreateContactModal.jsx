@@ -276,8 +276,10 @@ export default function CreateContactModal({
       return;
     }
 
-    if (file.size > MAX_IMAGE_BYTES) {
-      showError("Image size should be less than 100MB.");
+    // The public form's server limit is 10MB (admin forms allow 100MB).
+    const maxBytes = publicMode ? 10 * 1024 * 1024 : MAX_IMAGE_BYTES;
+    if (file.size > maxBytes) {
+      showError(`Image size should be less than ${publicMode ? 10 : 100}MB.`);
       return;
     }
 
@@ -784,7 +786,7 @@ export default function CreateContactModal({
           <p>Your details have been received successfully.</p>
           <p className="publicContactThanksNote">
             Our team will review your submission and get back to you shortly to let you know
-            whether your participation in <b>Parv</b> is confirmed (Yes / No). We will contact you
+            whether your participation in <b>Achieve</b> is confirmed (Yes / No). We will contact you
             on the WhatsApp number you have provided.
           </p>
           <button
@@ -822,7 +824,7 @@ export default function CreateContactModal({
           )}
           <h2 className="contactModalTitle">
             {publicMode
-              ? "पर्व — REQUEST YOUR INVITE"
+              ? "ACHIEVE — REQUEST YOUR INVITE"
               : isEditMode
                 ? "Edit Contact"
                 : "Create Contact"}
