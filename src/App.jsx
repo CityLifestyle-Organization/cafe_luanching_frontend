@@ -177,9 +177,6 @@ function App() {
           <Route path="/ticket" element={<Ticket />} />
           {/* NEW: public contact form (no login, no button - open by URL) */}
           <Route path="/form" element={<PublicContactForm />} />
-          {/* Same form as /form, for creators: category = Creator, no Entry Type,
-              Instagram link + profile photo compulsory */}
-          <Route path="/creator" element={<PublicContactForm creator />} />
           {/* Guest card link: guest uploads a photo + types a name, downloads the card */}
           <Route path="/guest-card" element={<GuestCard />} />
           {/* Attendance reminder: Yes / No pages opened from the WhatsApp buttons.

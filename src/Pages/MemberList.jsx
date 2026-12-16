@@ -65,11 +65,12 @@ const MOVED_TABS = [
 ];
 
 // Where the contact comes from. A number that is in two apps shows under both.
-// Tags: cl = Parv, creator = City Lifestyle, lr = Let's Run, cafe = Achieve, sparkle = Sparkle.
-// THIS app's own tag: VITE_APP_TAG in .env, else the default below.
-const SELF_SOURCE = import.meta.env.VITE_APP_TAG || "cafe";
+// This app's own source ("cafe", earlier Cafe Launching / Achieve) is now shown as "City Lifestyle";
+// the old "cl" source is shown as "Parv".
+const SELF_SOURCE = "cafe";
 const SOURCE_TABS = [
   { value: "", label: "All", countKey: "all", tone: "all" },
+  { value: "cafe", label: "City Lifestyle", countKey: "cafe", tone: "clife" },
   { value: "cl", label: "Parv", countKey: "cl", tone: "hamper" },
   { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
   { value: "cafe", label: "Achieve", countKey: "cafe", tone: "approved" },
@@ -77,7 +78,7 @@ const SOURCE_TABS = [
   { value: "creator", label: "City Lifestyle", countKey: "creator", tone: "clife" },
   { value: "sparkle", label: "Sparkle", countKey: "sparkle", tone: "pending" },
 ];
-const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve", creator: "City Lifestyle", sparkle: "Sparkle" };
+const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "City Lifestyle" };
 
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
@@ -921,7 +922,7 @@ export default function MemberList() {
       />
 
       <div className="contactPage__tableCard appCard">
-        {/* Source: All / Parv / Let's Run / Achieve */}
+        {/* Source: All / City Lifestyle / Parv / Let's Run */}
         <div className="contactPage__statusTabs" role="tablist" aria-label="Source">
           {SOURCE_TABS.map((tab) => (
             <button
