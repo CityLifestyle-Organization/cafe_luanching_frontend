@@ -1,0 +1,5 @@
+/* Sparkle tag colour (Contact Book "Source" column). */
+.memberPage__tag--sparkle {
+  background: #fdeaf4;
+  color: #b0307a;
+}

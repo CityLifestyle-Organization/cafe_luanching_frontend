@@ -25,6 +25,7 @@ import MoveToGuestListModal from "../Components/MoveToGuestListModal";
 import EditMemberModal from "../Components/EditMemberModal";
 import MultiSelect from "../Components/MultiSelect";
 import { ContactPerson, InstagramLink } from "../Components/ContactAvatar";
+import "../assets/CSS/MemberSparkleTag.css";
 import BlockedBadge from "../Components/BlockedBadge";
 
 import {
@@ -64,16 +65,19 @@ const MOVED_TABS = [
 ];
 
 // Where the contact comes from. A number that is in two apps shows under both.
-// This app's own source ("cafe", earlier Cafe Launching / Achieve) is now shown as "City Lifestyle";
-// the old "cl" source is shown as "Parv".
-const SELF_SOURCE = "cafe";
+// Tags: cl = Parv, creator = City Lifestyle, lr = Let's Run, cafe = Achieve, sparkle = Sparkle.
+// THIS app's own tag: VITE_APP_TAG in .env, else the default below.
+const SELF_SOURCE = import.meta.env.VITE_APP_TAG || "cafe";
 const SOURCE_TABS = [
   { value: "", label: "All", countKey: "all", tone: "all" },
-  { value: "cafe", label: "City Lifestyle", countKey: "cafe", tone: "clife" },
   { value: "cl", label: "Parv", countKey: "cl", tone: "hamper" },
   { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
+  { value: "cafe", label: "Achieve", countKey: "cafe", tone: "approved" },
+  // City Lifestyle contacts (tag "creator").
+  { value: "creator", label: "City Lifestyle", countKey: "creator", tone: "clife" },
+  { value: "sparkle", label: "Sparkle", countKey: "sparkle", tone: "pending" },
 ];
-const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "City Lifestyle" };
+const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve", creator: "City Lifestyle", sparkle: "Sparkle" };
 
 // Inside the Needs Fix tab: show every problem row, or only one kind.
 const FIX_TABS = [
@@ -538,18 +542,25 @@ export default function MemberList() {
         cellClassName: "contactPage__contactName",
         render: (member) => (
           <>
-            <ContactPerson name={member.name} image={member.profileImage} />
+            <ContactPerson name={member.name} image={member.profileImage} zoom />
             <BlockedBadge blocked={member.blocked} personName={member.name} />
           </>
         ),
       }),
+      // Photo + Name (above), then the Instagram link right next to it.
+      {
+        key: "instagramId",
+        label: "Instagram Link",
+        sortable: false,
+        render: (m) => <InstagramLink id={m.instagramId} />,
+      },
       // Where the contact comes from. Both tags when the number is in both.
       {
         key: "sources",
         label: "Source",
         sortable: false,
         render: (m) => {
-          const tags = m.sources && m.sources.length ? m.sources : ["cl"];
+          const tags = m.sources && m.sources.length ? m.sources : [SELF_SOURCE];
           return (
             <span className="memberPage__tags">
               {tags.map((t) => (
@@ -640,12 +651,6 @@ export default function MemberList() {
         render: (m) => m.address || "-",
       },
       { key: "area", label: "Area", sortable: false, render: (m) => m.area || "-" },
-      {
-        key: "instagramId",
-        label: "Instagram Link",
-        sortable: false,
-        render: (m) => <InstagramLink id={m.instagramId} />,
-      },
       {
         key: "relationship",
         label: "Relationship",
@@ -815,7 +820,7 @@ export default function MemberList() {
           {isImportOpen && (
             <ImportMembersModal
               defaultSource={SELF_SOURCE}
-              sources={SOURCE_TABS.filter((t) => t.value).map((t) => ({
+              sources={SOURCE_TABS.filter((t) => t.value && t.value !== "sparkle").map((t) => ({
                 value: t.value,
                 label: t.label,
                 disabled: t.value !== SELF_SOURCE && connected[t.value] === false,
@@ -916,7 +921,7 @@ export default function MemberList() {
       />
 
       <div className="contactPage__tableCard appCard">
-        {/* Source: All / City Lifestyle / Parv / Let's Run */}
+        {/* Source: All / Parv / Let's Run / Achieve */}
         <div className="contactPage__statusTabs" role="tablist" aria-label="Source">
           {SOURCE_TABS.map((tab) => (
             <button
