@@ -311,26 +311,6 @@ const WA_GROUPS = [
     ],
   },
   {
-    title: "Tickets & registration link",
-    sub: "Sent after a booking (ticket PDF and the link to fill the guest details).",
-    items: [
-      {
-        prefix: "waTicket",
-        heading: "Ticket download",
-        sub: "Sent with the ticket PDF button once the guest has registered.",
-        tplPlaceholder: "event_ticket_download (blank = default)",
-        varsPlaceholder: "name",
-      },
-      {
-        prefix: "waRegLink",
-        heading: "Registration link",
-        sub: "Sent after a booking so the guest can fill in the details.",
-        tplPlaceholder: "event_registration_link (blank = default)",
-        varsPlaceholder: "name, title, bookingNumber",
-      },
-    ],
-  },
-  {
     title: "Invite Cards - text only",
     sub: "Used instead of the card message above when you want NO card image (plain text template).",
     items: [
