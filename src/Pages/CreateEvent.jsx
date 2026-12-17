@@ -13,6 +13,7 @@ import { clearEventState } from "../redux/event/eventSlice";
 import { showSuccess, showError } from "../utilits/toast";
 import RichTextEditor from "../Components/RichTextEditor";
 import EventImagesSection, { EVENT_IMAGE_KEYS } from "../Components/EventImagesSection";
+import { fieldBox } from "../Components/PassDesign";
 import "../assets/CSS/RichTextEditor.css";
 import "../assets/CSS/CreateEvent.css";
 import Sidebar from '../Components/Sidebar';
@@ -352,7 +353,7 @@ const INITIAL_FORM_DATA = {
   description: "",
   termsConditions: "",
   passQrBox: { x: 50, y: 70, size: 40 },
-  passInfoBox: { x: 50, y: 40, size: 80 },
+  passFields: {},
   videoLink: "",
   videoLinks: [],
 };
@@ -481,7 +482,7 @@ export default function CreateEvent() {
           description: event.description || "",
           termsConditions: event.termsConditions || "",
           passQrBox: event.passQrBox || { x: 50, y: 70, size: 40 },
-          passInfoBox: event.passInfoBox || { x: 50, y: 40, size: 80 },
+          passFields: event.passFields || {},
           videoLink: "",
           videoLinks: Array.isArray(event.videoLinks) ? event.videoLinks : [],
           ...WA_MESSAGES.reduce(
@@ -797,7 +798,7 @@ export default function CreateEvent() {
     payload.append("videoLinks", JSON.stringify(formData.videoLinks));
 
     payload.append("passQrBox", JSON.stringify(formData.passQrBox));
-    payload.append("passInfoBox", JSON.stringify(formData.passInfoBox));
+    payload.append("passFields", JSON.stringify(formData.passFields));
 
     // Messages: template name / language / variables (blank = the .env / default one).
     WA_MESSAGES.forEach((m) => {
@@ -1372,8 +1373,13 @@ export default function CreateEvent() {
                   onChange={handleImageEdit}
                   qrBox={formData.passQrBox}
                   onQrBoxChange={(next) => setFormData((prev) => ({ ...prev, passQrBox: { ...prev.passQrBox, ...next } }))}
-                  infoBox={formData.passInfoBox}
-                  onInfoBoxChange={(next) => setFormData((prev) => ({ ...prev, passInfoBox: { ...prev.passInfoBox, ...next } }))}
+                  passFields={formData.passFields}
+                  onPassFieldsChange={(key, next) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      passFields: { ...prev.passFields, [key]: { ...fieldBox(prev.passFields, key), ...next } },
+                    }))
+                  }
                 />
               </section>
             </div>

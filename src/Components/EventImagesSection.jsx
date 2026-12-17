@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaImage } from "react-icons/fa";
 
 import GuestPass from "./GuestPass";
-import PassDesign, { DEFAULT_QR_BOX, DEFAULT_INFO_BOX } from "./PassDesign";
+import PassDesign, { DEFAULT_QR_BOX, PASS_FIELDS, fieldBox } from "./PassDesign";
 import { showError } from "../utilits/toast";
 
 // The 4 optional pictures of an event (Create / Edit Event, tab 2). The key names are the
@@ -15,7 +15,7 @@ const MAX_MB = 5; // same limit as the backend upload middleware
 const GROUPS = [
   {
     title: "Ready-made pass",
-    sub: "Upload your finished pass. Every guest sees this picture with their own QR on it.",
+    sub: "Upload your finished pass. Every guest sees this picture with their own name, details and QR on it.",
     items: [{ key: "passDesign", label: "Pass picture", hint: "Tall, e.g. 1080 x 1920", box: "tall" }],
   },
   {
@@ -164,6 +164,15 @@ function useImageUrl(edit, existingUrl) {
   return url || (edit?.removed ? "" : existingUrl || "");
 }
 
+const SAMPLE_INFO = {
+  guestName: "Guest Name",
+  companyName: "Company",
+  mobileNumber: "98XXXXXX10",
+  numberOfGuests: 2,
+  references: ["Reference"],
+  invitationId: "12345678",
+};
+
 // The real guest pass with sample guest details and this event's pictures.
 function PassPreview({ value, existing }) {
   const [view, setView] = useState("mobile");
@@ -206,43 +215,91 @@ function PassPreview({ value, existing }) {
   );
 }
 
-// Choose QR or details, tap the picture to place it; the slider sets its size.
-function DesignPreview({ value, existing, box, onChange, infoBox, onInfoChange }) {
-  const [target, setTarget] = useState("qr");
-  const isQr = target === "qr";
-  const change = isQr ? onChange : onInfoChange;
-  const size = isQr ? box?.size ?? DEFAULT_QR_BOX.size : infoBox?.size ?? DEFAULT_INFO_BOX.size;
+// Pick an item, tap the picture to place it. Everything else on the picture stays as it is.
+function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange }) {
+  const [target, setTarget] = useState("name");
   const image = useImageUrl(value.passDesign, existing.passDesign);
   if (!image) return null;
+
+  const isQr = target === "qr";
+  const item = isQr ? { ...DEFAULT_QR_BOX, ...box } : fieldBox(fields, target);
+  const change = (patch) => (isQr ? onChange(patch) : onFieldsChange(target, patch));
+  const nudge = (axis, step) => change({ [axis]: Math.round(Math.min(100, Math.max(0, item[axis] + step)) * 10) / 10 });
+
+  const slider = (label, prop, min, max, step = 1) => (
+    <label style={{ display: "block", marginTop: 8 }}>
+      {label}
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={item[prop]}
+        onChange={(e) => change({ [prop]: Number(e.target.value) })}
+        style={{ width: "100%" }}
+      />
+    </label>
+  );
+
   return (
-    <div style={{ flex: "0 0 240px", maxWidth: "100%" }}>
-      <strong>Choose one, then tap the picture to place it</strong>
-      <div style={{ display: "flex", gap: 12, margin: "8px 0" }}>
-        {[["qr", "QR"], ["info", "Guest details"]].map(([key, label]) => (
-          <label key={key}>
-            <input type="radio" checked={target === key} onChange={() => setTarget(key)} /> {label}
-          </label>
+    <div style={{ flex: "1 1 280px", maxWidth: 360 }}>
+      <strong>Choose a field, then tap the picture to place it</strong>
+      <select className="form-select" style={{ margin: "8px 0" }} value={target} onChange={(e) => setTarget(e.target.value)}>
+        {PASS_FIELDS.map(({ key, label }) => (
+          <option key={key} value={key}>{label}</option>
         ))}
+        <option value="qr">QR code</option>
+      </select>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginBottom: 8 }}>
+        {[["\u2190", "x", -0.3, "Move left"], ["\u2192", "x", 0.3, "Move right"], ["\u2191", "y", -0.2, "Move up"], ["\u2193", "y", 0.2, "Move down"]].map(
+          ([arrow, axis, step, title]) => (
+            <button key={title} type="button" className="btn btn-sm btn-light" title={title} aria-label={title} onClick={() => nudge(axis, step)}>
+              {arrow}
+            </button>
+          )
+        )}
+        {!isQr && (
+          <label>
+            <input type="checkbox" checked={item.show} onChange={(e) => change({ show: e.target.checked })} /> Show
+          </label>
+        )}
       </div>
+
       <PassDesign
         image={image}
         qr={SAMPLE_QR}
         box={box}
-        info={{ guestName: "Guest Name", companyName: "Company", mobileNumber: "98XXXXXX10", numberOfGuests: 2 }}
-        infoBox={infoBox}
+        fields={fields}
+        info={SAMPLE_INFO}
+        selected={target}
         onPick={change}
       />
-      <label style={{ display: "block", marginTop: 8 }}>
-        {isQr ? "QR size" : "Details size"}
-        <input
-          type="range"
-          min={isQr ? 15 : 40}
-          max={isQr ? 80 : 100}
-          value={size}
-          onChange={(e) => change({ size: Number(e.target.value) })}
-          style={{ width: "100%" }}
-        />
-      </label>
+
+      {isQr ? (
+        slider("QR size", "size", 15, 80)
+      ) : (
+        <>
+          {slider("Text size", "size", 1.5, 10, 0.1)}
+          {slider("Field width", "w", 5, 100)}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginTop: 8 }}>
+            <label>
+              Text <input type="color" value={item.color} onChange={(e) => change({ color: e.target.value })} />
+            </label>
+            <label>
+              <input type="checkbox" checked={Boolean(item.bg)} onChange={(e) => change({ bg: e.target.checked ? "#ffffff" : "" })} /> Hide old text
+            </label>
+            {item.bg && (
+              <input type="color" aria-label="Cover colour" value={item.bg} onChange={(e) => change({ bg: e.target.value })} />
+            )}
+            <select aria-label="Text alignment" value={item.align} onChange={(e) => change({ align: e.target.value })}>
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -250,7 +307,7 @@ function DesignPreview({ value, existing, box, onChange, infoBox, onInfoChange }
 // value    = { [key]: { file?: File, removed?: true } }   what the admin changed
 // existing = { [key]: url }                                what the event already has (edit mode)
 // onChange = (key, next | null)
-export default function EventImagesSection({ value = {}, existing = {}, onChange, qrBox, onQrBoxChange, infoBox, onInfoBoxChange }) {
+export default function EventImagesSection({ value = {}, existing = {}, onChange, qrBox, onQrBoxChange, passFields, onPassFieldsChange }) {
   return (
     <div className="runImages" style={{ display: "flex", flexDirection: "column" }}>
       <p className="runImages__note">
@@ -279,8 +336,8 @@ export default function EventImagesSection({ value = {}, existing = {}, onChange
           {group.title === "Ready-made pass" && (
             <DesignPreview value={value} existing={existing} box={qrBox}
               onChange={onQrBoxChange}
-              infoBox={infoBox}
-              onInfoChange={onInfoBoxChange}
+              fields={passFields}
+              onFieldsChange={onPassFieldsChange}
             />
           )}
           </div>

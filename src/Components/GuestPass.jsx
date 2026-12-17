@@ -147,7 +147,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
             qr={data.qrImage}
             box={event.passQrBox}
             info={data}
-            infoBox={event.passInfoBox}
+            fields={event.passFields}
             faded={!valid}
           />
           {!valid && <p className="pass__badge pass__badge--bad">{badge}</p>}
