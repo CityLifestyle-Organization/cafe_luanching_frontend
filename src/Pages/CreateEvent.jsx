@@ -1289,6 +1289,9 @@ export default function CreateEvent() {
                                   </label>
                                   <input
                                     id={`createEvent-${m.prefix}Template`}
+                                    data-no-autocap="true"
+                                    autoCapitalize="none"
+                                    spellCheck={false}
                                     type="text"
                                     className="createEvent__input"
                                     placeholder={m.tplPlaceholder}
@@ -1302,6 +1305,9 @@ export default function CreateEvent() {
                                   </label>
                                   <input
                                     id={`createEvent-${m.prefix}Language`}
+                                    data-no-autocap="true"
+                                    autoCapitalize="none"
+                                    spellCheck={false}
                                     type="text"
                                     className="createEvent__input"
                                     placeholder="en"
@@ -1318,6 +1324,9 @@ export default function CreateEvent() {
                                   </label>
                                   <textarea
                                     id={`createEvent-${m.prefix}Vars`}
+                                    data-no-autocap="true"
+                                    autoCapitalize="none"
+                                    spellCheck={false}
                                     className="createEvent__input createEvent__varsTextarea"
                                     rows={Math.min(8, Math.max(3, Math.ceil(String(formData[`${m.prefix}Vars`] || "").length / 55)))}
                                     placeholder={m.varsPlaceholder}

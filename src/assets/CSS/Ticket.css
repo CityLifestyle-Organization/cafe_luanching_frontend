@@ -7,7 +7,7 @@
   align-items: center;
   /* Sunset + city-lights artwork stretched over the whole page; the colour
      under it is the image's own top colour so it never shows a seam. */
-  background: #10172a url("../images/ticket-bg.png") center / 100% 100% no-repeat;
+  background: #10172a var(--pass-bg-desktop, url("../images/ticket-bg.png")) center / 100% 100% no-repeat;
   /* room under the last block so the city lights stay visible */
   padding-bottom: 170px;
   font-family: "Poppins", sans-serif;
@@ -256,6 +256,11 @@
 .pass__btn--pink { background: #ec4899; box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35); }
 
 /* ---------- Save / Print: just the pass, on white paper ---------- */
+/* phones use the "Background - mobile" picture of the event */
+@media (max-width: 600px) {
+  .pass:not(.pass--embedded) { background-image: var(--pass-bg-mobile, url("../images/ticket-bg.png")); }
+}
+
 @media print {
   .pass { background: #fff; min-height: 0; padding-bottom: 24px; }
   .pass__ticket { filter: none; }
@@ -266,8 +271,13 @@
 .pass--embedded {
   min-height: 0;
   padding: 24px 16px;
-  background: linear-gradient(180deg, #14173d 0%, #1f2457 55%, #3a2a5c 100%);
+  background: var(--pass-bg-desktop, linear-gradient(180deg, #14173d 0%, #1f2457 55%, #3a2a5c 100%)) center / cover;
   border-radius: 16px;
 }
 .pass--embedded .pass__state { margin: 20px 0; }
 .pass--embedded a.pass__btn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+/* ---------- small preview in Create / Edit Event ---------- */
+.pass.pass--preview { min-height: 0; padding: 24px 16px 60px; zoom: 0.55; border-radius: 24px; pointer-events: none; }
+.pass--preview .pass__note,
+.pass--preview .pass__actions,
+.pass--preview .pass__help { display: none; }

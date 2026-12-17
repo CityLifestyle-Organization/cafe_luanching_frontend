@@ -34,7 +34,7 @@ import "../assets/CSS/Ticket.css";
 // ONE QR for the whole booking; "Allowed Entry" = booking quantity.
 // The QR itself encodes only the 8-digit Invitation ID (shown under it as
 // "Booking / Verification Code"), so it is a small, easy-to-scan code.
-export default function GuestPass({ invitationId: rawInvitationId, embedded = false }) {
+export default function GuestPass({ invitationId: rawInvitationId, embedded = false, previewData = null }) {
   const invitationId = String(rawInvitationId || "").trim();
 
   const [invite, setInvite] = useState(null);
@@ -45,6 +45,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
 
   useEffect(() => {
     let cancelled = false;
+    if (previewData) return undefined; // admin preview: nothing to fetch
 
     if (!/^\d{8}$/.test(invitationId)) {
       setError("This invitation link is not valid.");
@@ -74,7 +75,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
     return () => {
       cancelled = true;
     };
-  }, [invitationId]);
+  }, [invitationId, previewData]);
 
   // Public page: browser tab / "Save as PDF" file name -> "<Event> - Guest Pass"
   useEffect(() => {
@@ -103,7 +104,11 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
     }
   };
 
-  if (loading || error || !invite) {
+  // In the admin preview the sample data is used directly, so a newly picked
+  // picture shows at once.
+  const data = previewData || invite;
+
+  if (!previewData && (loading || error || !invite)) {
     return (
       <div className={`pass${embedded ? " pass--embedded" : ""}`}>
         <p className={`pass__state${error ? " pass__state--error" : ""}`}>
@@ -113,21 +118,27 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
     );
   }
 
-  const { event } = invite;
-  const guests = invite.numberOfGuests;
-  const references = Array.isArray(invite.references) ? invite.references : [];
-  const valid = !invite.isUsed && !invite.isCancelled;
+  const { event } = data;
+  const bgStyle = {};
+  if (event.passBgDesktop) bgStyle["--pass-bg-desktop"] = `url("${event.passBgDesktop}")`;
+  if (event.passBgMobile) bgStyle["--pass-bg-mobile"] = `url("${event.passBgMobile}")`;
+  const guests = data.numberOfGuests;
+  const references = Array.isArray(data.references) ? data.references : [];
+  const valid = !data.isUsed && !data.isCancelled;
   // Partly used pass (e.g. 2 of 3 guests entered): still valid for the rest.
-  const badge = invite.isCancelled
+  const badge = data.isCancelled
     ? "Cancelled Pass"
-    : invite.isUsed
+    : data.isUsed
       ? "Pass Already Used"
-      : invite.isPartiallyUsed
-        ? `${invite.enteredGuests} Entered - ${invite.remainingGuests} Remaining`
+      : data.isPartiallyUsed
+        ? `${data.enteredGuests} Entered - ${data.remainingGuests} Remaining`
         : "Valid Entry Pass";
 
   return (
-    <div className={`pass${embedded ? " pass--embedded" : ""}`}>
+    <div
+      className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}`}
+      style={bgStyle}
+    >
       <div className="pass__ticket">
         {/* ---------- top half: branding ---------- */}
         <div className="pass__top">
@@ -135,7 +146,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
             <FaAward className="pass__chipIcon" />
             OFFICIAL GUEST PASS
           </span>
-          <img className="pass__logo" src={parvLogo} alt="Parv" />
+          <img className="pass__logo" src={event.passLogo || parvLogo} alt={event.passLogo ? event.title : "Parv"} />
           {/* The Parv logo already spells the event name, so the title is only
               kept for screen readers / SEO. */}
           <h1 className="pass__title pass__srOnly">{event.title}</h1>
@@ -159,15 +170,15 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           <dl className="pass__rows">
             <div>
               <dt><FaUser className="pass__icon" />Guest Name</dt>
-              <dd>{invite.guestName}</dd>
+              <dd>{data.guestName}</dd>
             </div>
             <div>
               <dt><FaBuilding className="pass__icon" />Company/ Brand</dt>
-              <dd>{invite.companyName?.trim() || "-"}</dd>
+              <dd>{data.companyName?.trim() || "-"}</dd>
             </div>
             <div>
               <dt><FaPhoneAlt className="pass__icon" />Mobile</dt>
-              <dd>{invite.mobileNumber}</dd>
+              <dd>{data.mobileNumber}</dd>
             </div>
             {references.length > 0 && (
               <div className="pass__row--refs">
@@ -195,14 +206,14 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
 
           <div className="pass__qrBox">
             <img
-              src={invite.qrImage}
-              alt={`QR code for ${invite.invitationId}`}
+              src={data.qrImage}
+              alt={`QR code for ${data.invitationId}`}
               className={`pass__qr${valid ? "" : " pass__qr--off"}`}
             />
           </div>
 
           <p className="pass__codeLabel">BOOKING / VERIFICATION CODE</p>
-          <p className="pass__code">{invite.invitationId}</p>
+          <p className="pass__code">{data.invitationId}</p>
           <p className={`pass__badge${valid ? "" : " pass__badge--bad"}`}>
             <FaShieldAlt className="pass__badgeIcon" />
             {badge}
@@ -280,8 +291,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
             <p>
               <FaHeadset className="pass__icon" />
               <span>
-                <strong>Contact:</strong> {invite.contact.name} •{" "}
-                <a href={`tel:${invite.contact.number}`}>{invite.contact.number}</a>
+                <strong>Contact:</strong> {data.contact.name} •{" "}
+                <a href={`tel:${data.contact.number}`}>{data.contact.number}</a>
               </span>
             </p>
           </div>

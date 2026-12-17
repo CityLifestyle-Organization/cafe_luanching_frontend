@@ -112,10 +112,10 @@ export default function PublicRsvp() {
       <div className="rsvpCard">
         {info && (
           <img
-            className={`rsvpCard__logo${isCafeBeats ? " rsvpCard__logo--cafe" : ""}`}
-            src={isRun ? cityLogo : isCafeBeats ? cafeBeatsLogo : logo}
-            alt={isRun ? "City Lifestyle" : isCafeBeats ? "Café Beats Signature" : "Parv"}
-            style={isRun ? { borderRadius: "50%" } : undefined}
+            className={`rsvpCard__logo${isCafeBeats && !event?.rsvpLogo ? " rsvpCard__logo--cafe" : ""}`}
+            src={event?.rsvpLogo || (isRun ? cityLogo : isCafeBeats ? cafeBeatsLogo : logo)}
+            alt={event?.rsvpLogo ? event.title : isRun ? "City Lifestyle" : isCafeBeats ? "Café Beats Signature" : "Parv"}
+            style={isRun && !event?.rsvpLogo ? { borderRadius: "50%" } : undefined}
           />
         )}
 

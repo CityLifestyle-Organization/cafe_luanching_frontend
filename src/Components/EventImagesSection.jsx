@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FaImage } from "react-icons/fa";
 
+import GuestPass from "./GuestPass";
 import { showError } from "../utilits/toast";
 
 // The 4 optional pictures of an event (Create / Edit Event, tab 2). The key names are the
@@ -138,6 +139,67 @@ function ImageItem({ item, edit, existingUrl, onChange }) {
   );
 }
 
+const SAMPLE_QR = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#eee"/><text x="50" y="55" font-size="18" text-anchor="middle" fill="#777">QR</text></svg>'
+)}`;
+
+// object URL for a newly picked file, else the saved picture ("" = default)
+function useImageUrl(edit, existingUrl) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    if (!edit?.file) {
+      setUrl("");
+      return undefined;
+    }
+    const next = URL.createObjectURL(edit.file);
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [edit?.file]);
+  return url || (edit?.removed ? "" : existingUrl || "");
+}
+
+// The real guest pass with sample guest details and this event's pictures.
+function PassPreview({ value, existing }) {
+  const [view, setView] = useState("mobile");
+  const desktop = useImageUrl(value.passBgDesktop, existing.passBgDesktop);
+  const mobile = useImageUrl(value.passBgMobile, existing.passBgMobile);
+  const passLogo = useImageUrl(value.passLogo, existing.passLogo);
+  const background = view === "mobile" ? mobile : desktop;
+
+  const sample = {
+    invitationId: "12345678",
+    guestName: "Guest Name",
+    companyName: "Company",
+    mobileNumber: "98XXXXXX10",
+    numberOfGuests: 2,
+    references: [],
+    qrImage: SAMPLE_QR,
+    contact: {},
+    event: { title: "Event", passBgDesktop: background, passBgMobile: background, passLogo },
+  };
+
+  return (
+    <div style={{ flex: "0 0 auto", width: view === "mobile" ? 220 : 300, maxWidth: "100%" }}>
+      <strong>Pass preview</strong>
+      <div style={{ display: "flex", gap: 8, margin: "8px 0" }}>
+        {["mobile", "desktop"].map((name) => (
+          <button
+            key={name}
+            type="button"
+            className="createEvent__uploadActionBtn createEvent__uploadActionBtn--change"
+            aria-pressed={view === name}
+            style={{ opacity: view === name ? 1 : 0.5 }}
+            onClick={() => setView(name)}
+          >
+            {name === "mobile" ? "Mobile" : "Desktop"}
+          </button>
+        ))}
+      </div>
+      <GuestPass previewData={sample} />
+    </div>
+  );
+}
+
 // value    = { [key]: { file?: File, removed?: true } }   what the admin changed
 // existing = { [key]: url }                                what the event already has (edit mode)
 // onChange = (key, next | null)
@@ -154,7 +216,8 @@ export default function EventImagesSection({ value = {}, existing = {}, onChange
             <strong>{group.title}</strong>
             <span>{group.sub}</span>
           </div>
-          <div className="runImages__items">
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "flex-start" }}>
+          <div className="runImages__items" style={{ flex: "1 1 220px", minWidth: 0 }}>
             {group.items.map((item) => (
               <ImageItem
                 key={item.key}
@@ -164,6 +227,8 @@ export default function EventImagesSection({ value = {}, existing = {}, onChange
                 onChange={onChange}
               />
             ))}
+          </div>
+          {group.title === "Guest pass" && <PassPreview value={value} existing={existing} />}
           </div>
         </div>
       ))}
