@@ -26,7 +26,7 @@ export const DEFAULT_PASS_FIELDS = {
 
 export const fieldBox = (fields, key) => ({ ...DEFAULT_PASS_FIELDS[key], ...fields?.[key] });
 
-export default function PassDesign({ image, qr, box, info, fields, faded = false, selected = "", onPick }) {
+export default function PassDesign({ image, qr, box, info, fields, faded = false, selected = "", onPick, onSave, onShare }) {
   const { x, y, size } = { ...DEFAULT_QR_BOX, ...box };
 
   // admin only: tap the picture to move the chosen item there
@@ -55,6 +55,10 @@ export default function PassDesign({ image, qr, box, info, fields, faded = false
       {PASS_FIELDS.map(({ key, get }) => {
         const f = fieldBox(fields, key);
         if (!f.show) return null;
+        const value = get(info);
+        const text = value || value === 0 ? `${f.prefix || ""}${value}` : "-";
+        // long values get a slightly smaller size before they wrap
+        const fontSize = Math.max(f.size * 0.7, Math.min(f.size, f.w / (text.length * 0.56)));
         return (
           <div
             key={key}
@@ -64,9 +68,10 @@ export default function PassDesign({ image, qr, box, info, fields, faded = false
               top: `${f.y}%`,
               width: `${f.w}%`,
               transform: "translate(-50%, -50%)",
-              fontSize: `${f.size}cqw`,
-              fontWeight: 600,
-              lineHeight: 1.3,
+              fontSize: `${fontSize}cqw`,
+              fontFamily: "Inter, system-ui, sans-serif",
+              fontWeight: key === "code" ? 400 : 600,
+              lineHeight: key === "code" ? 1.1 : 1.3,
               textAlign: f.align,
               color: f.color,
               background: f.bg || "transparent",
@@ -74,8 +79,34 @@ export default function PassDesign({ image, qr, box, info, fields, faded = false
               outline: selected === key ? "1px dashed #f07d1a" : "none",
             }}
           >
-            {get(info) || "-"}
+            {text}
           </div>
+        );
+      })}
+
+      {/* clickable areas over the buttons that are part of the picture */}
+      {[["save", "Save or print pass", onSave], ["share", "Share pass link", onShare]].map(([key, label, action]) => {
+        const f = fields?.[key];
+        if (!f?.show || !action) return null;
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-label={label}
+            title={label}
+            onClick={action}
+            style={{
+              position: "absolute",
+              left: `${f.x}%`,
+              top: `${f.y}%`,
+              width: `${f.w}%`,
+              height: `${f.h}cqw`,
+              transform: "translate(-50%, -50%)",
+              background: "transparent",
+              border: 0,
+              cursor: "pointer",
+            }}
+          />
         );
       })}
 

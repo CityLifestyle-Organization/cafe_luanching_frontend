@@ -105,6 +105,12 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
     }
   };
 
+  // A ready-made picture that already has its own Save / Share buttons is shown as it
+  // is: the page's note and buttons are then left out.
+  const ownFields = (previewData || invite)?.event?.passFields;
+  const fullDesign = Boolean((previewData || invite)?.event?.passDesign && ownFields?.save?.show && ownFields?.share?.show);
+  const handleSave = () => (embedded ? window.open(passUrl, "_blank", "noopener") : window.print());
+
   // In the admin preview the sample data is used directly, so a newly picked
   // picture shows at once.
   const data = previewData || invite;
@@ -137,7 +143,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
 
   return (
     <div
-      className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}`}
+      className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}${fullDesign ? " pass--design" : ""}`}
       style={bgStyle}
     >
       {event.passDesign ? (
@@ -149,7 +155,10 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
             info={data}
             fields={event.passFields}
             faded={!valid}
+            onSave={handleSave}
+            onShare={handleShare}
           />
+          {copied && <p className="pass__badge" role="status">Link Copied</p>}
           {!valid && <p className="pass__badge pass__badge--bad">{badge}</p>}
         </div>
       ) : (
@@ -242,6 +251,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
 
       )}
 
+      {!fullDesign && (
+      <>
       <p className="pass__note">
         <FaInfoCircle className="pass__noteIcon" />
         <span>
@@ -272,6 +283,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           {copied ? "Link Copied" : "Share Link"}
         </button>
       </div>
+      </>
+      )}
       <div className="pass__help">
         <button
           type="button"

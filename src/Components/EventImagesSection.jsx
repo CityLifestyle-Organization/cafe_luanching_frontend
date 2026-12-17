@@ -3,6 +3,7 @@ import { FaImage } from "react-icons/fa";
 
 import GuestPass from "./GuestPass";
 import PassDesign, { DEFAULT_QR_BOX, PASS_FIELDS, fieldBox } from "./PassDesign";
+import { detectPass } from "./detectPass";
 import { showError } from "../utilits/toast";
 
 // The 4 optional pictures of an event (Create / Edit Event, tab 2). The key names are the
@@ -219,6 +220,35 @@ function PassPreview({ value, existing }) {
 function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange }) {
   const [target, setTarget] = useState("name");
   const image = useImageUrl(value.passDesign, existing.passDesign);
+  const file = value.passDesign?.file;
+  const [status, setStatus] = useState("");
+
+  // a newly picked pass is read once: labels, sample values and sample QR
+  useEffect(() => {
+    if (!file) {
+      setStatus("");
+      return undefined;
+    }
+    let cancelled = false;
+    const url = URL.createObjectURL(file);
+    setStatus("Reading the pass, please wait before saving...");
+    detectPass(url)
+      .then((found) => {
+        if (cancelled) return;
+        [...PASS_FIELDS.map(({ key }) => key), "save", "share"].forEach((key) => onFieldsChange(key, found.fields[key]));
+        if (found.qr) onChange(found.qr);
+        const missing = PASS_FIELDS.filter(({ key }) => !found.fields[key].show).map(({ label }) => label);
+        if (!found.qr) missing.push("QR code");
+        setStatus(missing.length ? `Not found on this pass: ${missing.join(", ")}` : "All fields and the QR were found.");
+      })
+      .catch(() => !cancelled && setStatus("Could not read the pass. Place the fields by hand below."))
+      .finally(() => URL.revokeObjectURL(url));
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file]);
+
   if (!image) return null;
 
   const isQr = target === "qr";
@@ -243,7 +273,10 @@ function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange 
 
   return (
     <div style={{ flex: "1 1 280px", maxWidth: 360 }}>
-      <strong>Choose a field, then tap the picture to place it</strong>
+      <strong>Pass preview</strong>
+      {status && <p role="status" style={{ margin: "4px 0" }}>{status}</p>}
+      <details>
+        <summary>Adjust by hand (only if something is wrong)</summary>
       <select className="form-select" style={{ margin: "8px 0" }} value={target} onChange={(e) => setTarget(e.target.value)}>
         {PASS_FIELDS.map(({ key, label }) => (
           <option key={key} value={key}>{label}</option>
@@ -266,6 +299,8 @@ function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange 
         )}
       </div>
 
+      </details>
+
       <PassDesign
         image={image}
         qr={SAMPLE_QR}
@@ -276,6 +311,8 @@ function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange 
         onPick={change}
       />
 
+      <details>
+        <summary>Size and colour</summary>
       {isQr ? (
         slider("QR size", "size", 15, 80)
       ) : (
@@ -300,6 +337,7 @@ function DesignPreview({ value, existing, box, onChange, fields, onFieldsChange 
           </div>
         </>
       )}
+      </details>
     </div>
   );
 }
