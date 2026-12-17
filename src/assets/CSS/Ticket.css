@@ -286,3 +286,6 @@
 /* ready-made pass that is a whole screen picture: edge to edge, nothing added around it */
 .pass.pass--design { padding-top: 0; padding-left: 0; padding-right: 0; }
 .pass--design .pass__ticket { max-width: 430px; filter: none; }
+/* the picture brings its own background, so the page adds only a plain colour (no second sunset) */
+.pass.pass--design { background: #10172a; padding-bottom: 40px; }
+@media print { .pass.pass--design { background: #fff; } }
