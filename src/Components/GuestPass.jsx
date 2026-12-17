@@ -25,6 +25,7 @@ import parvLogo from "../assets/images/pass/parv-logo-maroon.png";
 import associationLogos from "../assets/images/pass/association-logos.png";
 import supporterLogos from "../assets/images/pass/supporter-logos.png";
 import "../assets/CSS/Ticket.css";
+import PassDesign from "./PassDesign";
 
 // The guest pass. Used in two places:
 //  - public page  /ticket?qr=<8-digit invitationId>   (opened from WhatsApp)
@@ -139,6 +140,19 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
       className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}`}
       style={bgStyle}
     >
+      {event.passDesign ? (
+        <div className="pass__ticket">
+          <PassDesign
+            image={event.passDesign}
+            qr={data.qrImage}
+            box={event.passQrBox}
+            info={data}
+            infoBox={event.passInfoBox}
+            faded={!valid}
+          />
+          {!valid && <p className="pass__badge pass__badge--bad">{badge}</p>}
+        </div>
+      ) : (
       <div className="pass__ticket">
         {/* ---------- top half: branding ---------- */}
         <div className="pass__top">
@@ -225,6 +239,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           <img className="pass__partners" src={supporterLogos} alt="Event supporters" />
         </div>
       </div>
+
+      )}
 
       <p className="pass__note">
         <FaInfoCircle className="pass__noteIcon" />

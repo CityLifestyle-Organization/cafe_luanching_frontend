@@ -2,16 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import { FaImage } from "react-icons/fa";
 
 import GuestPass from "./GuestPass";
+import PassDesign, { DEFAULT_QR_BOX, DEFAULT_INFO_BOX } from "./PassDesign";
 import { showError } from "../utilits/toast";
 
 // The 4 optional pictures of an event (Create / Edit Event, tab 2). The key names are the
 // field names the backend reads (event.service.js -> EVENT_IMAGE_KEYS) and the keys of
 // event.eventImages.
-export const EVENT_IMAGE_KEYS = ["passBgDesktop", "passBgMobile", "passLogo", "rsvpLogo"];
+export const EVENT_IMAGE_KEYS = ["passBgDesktop", "passBgMobile", "passLogo", "rsvpLogo", "passDesign"];
 
 const MAX_MB = 5; // same limit as the backend upload middleware
 
 const GROUPS = [
+  {
+    title: "Ready-made pass",
+    sub: "Upload your finished pass. Every guest sees this picture with their own QR on it.",
+    items: [{ key: "passDesign", label: "Pass picture", hint: "Tall, e.g. 1080 x 1920", box: "tall" }],
+  },
   {
     title: "Guest pass",
     sub: "The pass page every guest opens.",
@@ -200,10 +206,51 @@ function PassPreview({ value, existing }) {
   );
 }
 
+// Choose QR or details, tap the picture to place it; the slider sets its size.
+function DesignPreview({ value, existing, box, onChange, infoBox, onInfoChange }) {
+  const [target, setTarget] = useState("qr");
+  const isQr = target === "qr";
+  const change = isQr ? onChange : onInfoChange;
+  const size = isQr ? box?.size ?? DEFAULT_QR_BOX.size : infoBox?.size ?? DEFAULT_INFO_BOX.size;
+  const image = useImageUrl(value.passDesign, existing.passDesign);
+  if (!image) return null;
+  return (
+    <div style={{ flex: "0 0 240px", maxWidth: "100%" }}>
+      <strong>Choose one, then tap the picture to place it</strong>
+      <div style={{ display: "flex", gap: 12, margin: "8px 0" }}>
+        {[["qr", "QR"], ["info", "Guest details"]].map(([key, label]) => (
+          <label key={key}>
+            <input type="radio" checked={target === key} onChange={() => setTarget(key)} /> {label}
+          </label>
+        ))}
+      </div>
+      <PassDesign
+        image={image}
+        qr={SAMPLE_QR}
+        box={box}
+        info={{ guestName: "Guest Name", companyName: "Company", mobileNumber: "98XXXXXX10", numberOfGuests: 2 }}
+        infoBox={infoBox}
+        onPick={change}
+      />
+      <label style={{ display: "block", marginTop: 8 }}>
+        {isQr ? "QR size" : "Details size"}
+        <input
+          type="range"
+          min={isQr ? 15 : 40}
+          max={isQr ? 80 : 100}
+          value={size}
+          onChange={(e) => change({ size: Number(e.target.value) })}
+          style={{ width: "100%" }}
+        />
+      </label>
+    </div>
+  );
+}
+
 // value    = { [key]: { file?: File, removed?: true } }   what the admin changed
 // existing = { [key]: url }                                what the event already has (edit mode)
 // onChange = (key, next | null)
-export default function EventImagesSection({ value = {}, existing = {}, onChange }) {
+export default function EventImagesSection({ value = {}, existing = {}, onChange, qrBox, onQrBoxChange, infoBox, onInfoBoxChange }) {
   return (
     <div className="runImages" style={{ display: "flex", flexDirection: "column" }}>
       <p className="runImages__note">
@@ -229,6 +276,13 @@ export default function EventImagesSection({ value = {}, existing = {}, onChange
             ))}
           </div>
           {group.title === "Guest pass" && <PassPreview value={value} existing={existing} />}
+          {group.title === "Ready-made pass" && (
+            <DesignPreview value={value} existing={existing} box={qrBox}
+              onChange={onQrBoxChange}
+              infoBox={infoBox}
+              onInfoChange={onInfoBoxChange}
+            />
+          )}
           </div>
         </div>
       ))}

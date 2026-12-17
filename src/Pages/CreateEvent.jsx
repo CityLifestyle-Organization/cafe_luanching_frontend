@@ -351,6 +351,8 @@ const INITIAL_FORM_DATA = {
   mapLink: "",
   description: "",
   termsConditions: "",
+  passQrBox: { x: 50, y: 70, size: 40 },
+  passInfoBox: { x: 50, y: 40, size: 80 },
   videoLink: "",
   videoLinks: [],
 };
@@ -478,6 +480,8 @@ export default function CreateEvent() {
           mapLink: event.mapLink || "",
           description: event.description || "",
           termsConditions: event.termsConditions || "",
+          passQrBox: event.passQrBox || { x: 50, y: 70, size: 40 },
+          passInfoBox: event.passInfoBox || { x: 50, y: 40, size: 80 },
           videoLink: "",
           videoLinks: Array.isArray(event.videoLinks) ? event.videoLinks : [],
           ...WA_MESSAGES.reduce(
@@ -791,6 +795,9 @@ export default function CreateEvent() {
     payload.append("description", formData.description);
     payload.append("termsConditions", formData.termsConditions);
     payload.append("videoLinks", JSON.stringify(formData.videoLinks));
+
+    payload.append("passQrBox", JSON.stringify(formData.passQrBox));
+    payload.append("passInfoBox", JSON.stringify(formData.passInfoBox));
 
     // Messages: template name / language / variables (blank = the .env / default one).
     WA_MESSAGES.forEach((m) => {
@@ -1359,7 +1366,15 @@ export default function CreateEvent() {
                     Background and logo of the guest pass, and the logo of the Yes / No page. Optional.
                   </p>
                 </div>
-                <EventImagesSection value={imageEdits} existing={existingImages} onChange={handleImageEdit} />
+                <EventImagesSection
+                  value={imageEdits}
+                  existing={existingImages}
+                  onChange={handleImageEdit}
+                  qrBox={formData.passQrBox}
+                  onQrBoxChange={(next) => setFormData((prev) => ({ ...prev, passQrBox: { ...prev.passQrBox, ...next } }))}
+                  infoBox={formData.passInfoBox}
+                  onInfoBoxChange={(next) => setFormData((prev) => ({ ...prev, passInfoBox: { ...prev.passInfoBox, ...next } }))}
+                />
               </section>
             </div>
           </div>
