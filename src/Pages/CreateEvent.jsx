@@ -13,7 +13,6 @@ import { clearEventState } from "../redux/event/eventSlice";
 import { showSuccess, showError } from "../utilits/toast";
 import RichTextEditor from "../Components/RichTextEditor";
 import EventImagesSection, { EVENT_IMAGE_KEYS } from "../Components/EventImagesSection";
-import { fieldBox } from "../Components/PassDesign";
 import "../assets/CSS/RichTextEditor.css";
 import "../assets/CSS/CreateEvent.css";
 import Sidebar from '../Components/Sidebar';
@@ -352,8 +351,6 @@ const INITIAL_FORM_DATA = {
   mapLink: "",
   description: "",
   termsConditions: "",
-  passQrBox: { x: 50, y: 70, size: 40 },
-  passFields: {},
   videoLink: "",
   videoLinks: [],
 };
@@ -481,8 +478,6 @@ export default function CreateEvent() {
           mapLink: event.mapLink || "",
           description: event.description || "",
           termsConditions: event.termsConditions || "",
-          passQrBox: event.passQrBox || { x: 50, y: 70, size: 40 },
-          passFields: event.passFields || {},
           videoLink: "",
           videoLinks: Array.isArray(event.videoLinks) ? event.videoLinks : [],
           ...WA_MESSAGES.reduce(
@@ -797,8 +792,6 @@ export default function CreateEvent() {
     payload.append("termsConditions", formData.termsConditions);
     payload.append("videoLinks", JSON.stringify(formData.videoLinks));
 
-    payload.append("passQrBox", JSON.stringify(formData.passQrBox));
-    payload.append("passFields", JSON.stringify(formData.passFields));
 
     // Messages: template name / language / variables (blank = the .env / default one).
     WA_MESSAGES.forEach((m) => {
@@ -1364,22 +1357,13 @@ export default function CreateEvent() {
                 <div className="createEvent__cardHead">
                   <h3 className="createEvent__cardTitle">Pass &amp; page images</h3>
                   <p className="createEvent__cardSub">
-                    Background and logo of the guest pass, and the logo of the Yes / No page. Optional.
+                    Logo of the guest pass, and the logo of the Yes / No page. Optional.
                   </p>
                 </div>
                 <EventImagesSection
                   value={imageEdits}
                   existing={existingImages}
                   onChange={handleImageEdit}
-                  qrBox={formData.passQrBox}
-                  onQrBoxChange={(next) => setFormData((prev) => ({ ...prev, passQrBox: { ...prev.passQrBox, ...next } }))}
-                  passFields={formData.passFields}
-                  onPassFieldsChange={(key, next) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      passFields: { ...prev.passFields, [key]: { ...fieldBox(prev.passFields, key), ...next } },
-                    }))
-                  }
                 />
               </section>
             </div>

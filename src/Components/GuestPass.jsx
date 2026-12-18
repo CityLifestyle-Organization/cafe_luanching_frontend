@@ -25,7 +25,6 @@ import parvLogo from "../assets/images/pass/parv-logo-maroon.png";
 import associationLogos from "../assets/images/pass/association-logos.png";
 import supporterLogos from "../assets/images/pass/supporter-logos.png";
 import "../assets/CSS/Ticket.css";
-import PassDesign from "./PassDesign";
 
 // The guest pass. Used in two places:
 //  - public page  /ticket?qr=<8-digit invitationId>   (opened from WhatsApp)
@@ -105,12 +104,6 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
     }
   };
 
-  // A ready-made picture that already has its own Save / Share buttons is shown as it
-  // is: the page's note and buttons are then left out.
-  const ownFields = (previewData || invite)?.event?.passFields;
-  const fullDesign = Boolean((previewData || invite)?.event?.passDesign && ownFields?.save?.show && ownFields?.share?.show);
-  const handleSave = () => (embedded ? window.open(passUrl, "_blank", "noopener") : window.print());
-
   // In the admin preview the sample data is used directly, so a newly picked
   // picture shows at once.
   const data = previewData || invite;
@@ -126,9 +119,6 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
   }
 
   const { event } = data;
-  const bgStyle = {};
-  if (event.passBgDesktop) bgStyle["--pass-bg-desktop"] = `url("${event.passBgDesktop}")`;
-  if (event.passBgMobile) bgStyle["--pass-bg-mobile"] = `url("${event.passBgMobile}")`;
   const guests = data.numberOfGuests;
   const references = Array.isArray(data.references) ? data.references : [];
   const valid = !data.isUsed && !data.isCancelled;
@@ -143,25 +133,8 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
 
   return (
     <div
-      className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}${fullDesign ? " pass--design" : ""}`}
-      style={bgStyle}
+      className={`pass${embedded ? " pass--embedded" : ""}${previewData ? " pass--preview" : ""}`}
     >
-      {event.passDesign ? (
-        <div className="pass__ticket">
-          <PassDesign
-            image={event.passDesign}
-            qr={data.qrImage}
-            box={event.passQrBox}
-            info={data}
-            fields={event.passFields}
-            faded={!valid}
-            onSave={handleSave}
-            onShare={handleShare}
-          />
-          {copied && <p className="pass__badge" role="status">Link Copied</p>}
-          {!valid && <p className="pass__badge pass__badge--bad">{badge}</p>}
-        </div>
-      ) : (
       <div className="pass__ticket">
         {/* ---------- top half: branding ---------- */}
         <div className="pass__top">
@@ -249,10 +222,7 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
         </div>
       </div>
 
-      )}
 
-      {!fullDesign && (
-      <>
       <p className="pass__note">
         <FaInfoCircle className="pass__noteIcon" />
         <span>
@@ -283,8 +253,6 @@ export default function GuestPass({ invitationId: rawInvitationId, embedded = fa
           {copied ? "Link Copied" : "Share Link"}
         </button>
       </div>
-      </>
-      )}
       <div className="pass__help">
         <button
           type="button"
