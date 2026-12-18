@@ -36,7 +36,7 @@ import {
   deleteMemberApi,
   bulkDeleteMembersApi,
   exportMembersApi,
-  exportMembersExcelApi,
+  exportMembersCsvApi,
   syncContactsApi,
 } from "../services/memberService";
 import { confirmDialog } from "../utilits/appSwal";
@@ -454,7 +454,7 @@ export default function MemberList() {
     }
   };
 
-  // Excel export of whatever is on screen: current tab + fixType + search +
+  // CSV export of whatever is on screen: current tab + fixType + search +
   // profession + reference. If rows are ticked by hand, only those are exported.
   const handleSyncContacts = async () => {
     if (syncing) return;
@@ -471,7 +471,7 @@ export default function MemberList() {
   };
 
   const [exporting, setExporting] = useState(false);
-  const handleExportExcel = async () => {
+  const handleExportCsv = async () => {
     if (!total || exporting) return;
     setExporting(true);
     try {
@@ -485,10 +485,11 @@ export default function MemberList() {
       ]
         .filter(Boolean)
         .join("-");
-      await exportMembersExcelApi({ ...filters, ids }, `${fileName}.xlsx`);
-      showSuccess("Excel downloaded");
+      // Same order as the screen (sort column + direction), numbered 1, 2, 3 ...
+      await exportMembersCsvApi({ ...filters, ids, sortBy, sortOrder }, `${fileName}.csv`);
+      showSuccess("CSV downloaded");
     } catch (err) {
-      showError(getErrorText(err, "Failed to export Excel"));
+      showError(getErrorText(err, "Failed to export CSV"));
     } finally {
       setExporting(false);
     }
@@ -509,6 +510,13 @@ export default function MemberList() {
     };
 
     return [
+      {
+        // Serial number 1, 2, 3 ... continues on the next pages (page 2 of 10 rows starts at 11).
+        key: "serial",
+        label: "No.",
+        sortable: false,
+        render: (member, rowIndex) => (currentPage - 1) * rowsPerPage + rowIndex + 1,
+      },
       {
         key: "select",
         sortable: false,
@@ -801,6 +809,8 @@ export default function MemberList() {
     someOnPageSelected,
     openActionMenuId,
     renderSortableHeader,
+    currentPage,
+    rowsPerPage,
   ]);
 
   const startIndex = (currentPage - 1) * rowsPerPage;
@@ -887,13 +897,13 @@ export default function MemberList() {
             <button
               type="button"
               className="contactPage__createButton"
-              onClick={handleExportExcel}
+              onClick={handleExportCsv}
               disabled={!total || exporting}
             >
               <FaDownload />
               {exporting
                 ? "Exporting..."
-                : `Export Excel (${!selectAllMatching && selectedCount > 0 ? selectedCount : total})`}
+                : `Export CSV (${!selectAllMatching && selectedCount > 0 ? selectedCount : total})`}
             </button>
 
             <button
@@ -902,7 +912,7 @@ export default function MemberList() {
               onClick={() => setIsImportOpen(true)}
             >
               <FaFileExcel />
-              Import Excel / CSV
+              Import CSV
             </button>
 
             {Object.entries(connected).some(([k, v]) => k !== SELF_SOURCE && v) && (
@@ -1122,7 +1132,7 @@ export default function MemberList() {
               <CommonEmptyState
                 wrapperClassName="contactPage__stateWrap"
                 textClassName="contactPage__stateText"
-                message="No contacts found. Use Add Contact or Import Excel / CSV to add contacts."
+                message="No contacts found. Use Add Contact or Import CSV to add contacts."
               />
             }
             stateCellClassName="contactPage__stateCell"

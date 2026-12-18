@@ -174,8 +174,8 @@ export default function ImportMembersModal({ onClose, onSuccess, sources = [], d
     }
 
     const name = picked.name.toLowerCase();
-    if (!name.endsWith(".xlsx") && !name.endsWith(".csv")) {
-      setFileError("Please select an .xlsx or .csv file.");
+    if (!name.endsWith(".csv")) {
+      setFileError("Please select a .csv file (Excel: File -> Save As -> CSV UTF-8).");
       setFile(null);
       e.target.value = "";
       return;
@@ -222,7 +222,7 @@ export default function ImportMembersModal({ onClose, onSuccess, sources = [], d
     <div className="importContacts__overlay" onMouseDown={importing ? undefined : onClose}>
       <div className="importContacts__container" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="importContacts__header">
-          <h2 className="importContacts__title">Import Contacts (Excel / CSV)</h2>
+          <h2 className="importContacts__title">Import Contacts (CSV)</h2>
           <button type="button" className="importContacts__close" onClick={onClose} disabled={importing} aria-label="Close">
             <FaTimes />
           </button>
@@ -288,12 +288,12 @@ export default function ImportMembersModal({ onClose, onSuccess, sources = [], d
               {file ? (
                 <span className="importContacts__fileName">{file.name}</span>
               ) : (
-                <span className="importContacts__dropText">Click to choose an .xlsx or .csv file</span>
+                <span className="importContacts__dropText">Click to choose a .csv file</span>
               )}
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".xlsx,.csv"
+                accept=".csv"
                 className="importContacts__fileInput"
                 onChange={handleFileChange}
               />
