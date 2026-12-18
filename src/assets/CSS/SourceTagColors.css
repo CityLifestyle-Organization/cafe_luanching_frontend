@@ -1,0 +1,54 @@
+/* ==========================================================================
+   SOURCE TAG COLOURS - the SAME in all 5 panels (Contact Book).
+   Parv = red | Achieve = green | Let's Run = orange | City Lifestyle = blue | Sparkle = purple
+   Used by: Source column tags, the source filter tabs (dot) and the Sparkle pills.
+   ========================================================================== */
+
+/* ---- Source column tag (Parv / Achieve / City Lifestyle panels) ---- */
+.memberPage__tag.memberPage__tag--cl      { background: #fbe4e4; color: #a82020; }
+.memberPage__tag.memberPage__tag--cafe    { background: #e3f6ec; color: #1c7a4a; }
+.memberPage__tag.memberPage__tag--lr      { background: #fff0e0; color: #b3580a; }
+.memberPage__tag.memberPage__tag--creator { background: #e4edff; color: #2457c5; }
+.memberPage__tag.memberPage__tag--sparkle { background: #f1e8fd; color: #6b3fb5; }
+
+/* ---- Source column tag (Let's Run panel) ---- */
+.contactBook__tag.contactBook__tag--cl      { background: #fbe4e4; color: #a82020; }
+.contactBook__tag.contactBook__tag--cafe    { background: #e3f6ec; color: #1c7a4a; }
+.contactBook__tag.contactBook__tag--lr      { background: #fff0e0; color: #b3580a; }
+.contactBook__tag.contactBook__tag--creator { background: #e4edff; color: #2457c5; }
+.contactBook__tag.contactBook__tag--sparkle { background: #f1e8fd; color: #6b3fb5; }
+
+/* ---- Source column tag (Sparkle panel) ---- */
+.srcTag.srcTag--cl      { background: #fbe4e4; color: #a82020; }
+.srcTag.srcTag--cafe    { background: #e3f6ec; color: #1c7a4a; }
+.srcTag.srcTag--lr      { background: #fff0e0; color: #b3580a; }
+.srcTag.srcTag--creator { background: #e4edff; color: #2457c5; }
+.srcTag.srcTag--sparkle { background: #f1e8fd; color: #6b3fb5; }
+
+/* ---- Source filter tabs: coloured dot (Parv / Achieve / Let's Run / City Lifestyle panels) ---- */
+.contactPage__statusTab.contactPage__statusTab--src-all::before      { background: #6c7a99; }
+.contactPage__statusTab.contactPage__statusTab--src-cl::before       { background: #c0392b; }
+.contactPage__statusTab.contactPage__statusTab--src-cafe::before     { background: #25b562; }
+.contactPage__statusTab.contactPage__statusTab--src-lr::before       { background: #f08a1c; }
+.contactPage__statusTab.contactPage__statusTab--src-creator::before  { background: #2f6fed; }
+.contactPage__statusTab.contactPage__statusTab--src-sparkle::before  { background: #8b4fd8; }
+.contactPage__statusTab.contactPage__statusTabActive::before         { background: #ffffff !important; }
+
+/* ---- Source filter pills: coloured dot (Sparkle panel) ---- */
+.srcTab::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: #6c7a99;
+}
+.srcTab.srcTab--all::before     { background: #6c7a99; }
+.srcTab.srcTab--cl::before      { background: #c0392b; }
+.srcTab.srcTab--cafe::before    { background: #25b562; }
+.srcTab.srcTab--lr::before      { background: #f08a1c; }
+.srcTab.srcTab--creator::before { background: #2f6fed; }
+.srcTab.srcTab--sparkle::before { background: #8b4fd8; }
+.srcTab.srcTab--on::before      { background: #ffffff; }

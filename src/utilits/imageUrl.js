@@ -49,6 +49,14 @@ export const imageUrlCandidates = (src) => {
   }
 
   if (uploadsPath) {
+    // Photo saved by ANOTHER app (e.g. a Sparkle photo shown in Parv): open it on THAT app's
+    // own API first, instead of wrongly asking this app's server for it.
+    try {
+      const foreign = new URL(raw);
+      if (foreign.origin !== origin) list.push(`${foreign.origin}/api/uploads/${uploadsPath}`);
+    } catch {
+      // relative value
+    }
     if (apiBase) list.push(`${apiBase}/uploads/${uploadsPath}`);
     if (origin) list.push(`${origin}/uploads/${uploadsPath}`);
   }

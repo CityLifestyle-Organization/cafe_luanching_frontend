@@ -46,6 +46,7 @@ import { getErrorText } from "../utilits/apiError";
 
 import "../assets/CSS/ContactList.css";
 import "../assets/CSS/MemberList.css";
+import "../assets/CSS/SourceTagColors.css";
 import useClickOutside from "../hooks/useClickOutside";
 import { useGlobalEvent } from "../context/EventContext";
 import { ALL_ROWS_OPTION } from "../utilits/rowsPerPage";
@@ -69,13 +70,12 @@ const MOVED_TABS = [
 // This app's own source is "cafe" (shown as "Achieve"); "cl" is shown as "Parv".
 const SELF_SOURCE = "cafe";
 const SOURCE_TABS = [
-  { value: "", label: "All", countKey: "all", tone: "all" },
-  { value: "cl", label: "Parv", countKey: "cl", tone: "hamper" },
-  { value: "lr", label: "Let's Run", countKey: "lr", tone: "pending" },
-  { value: "cafe", label: "Achieve", countKey: "cafe", tone: "approved" },
-  // City Lifestyle contacts (tag "creator").
-  { value: "creator", label: "City Lifestyle", countKey: "creator", tone: "clife" },
-  { value: "sparkle", label: "Sparkle", countKey: "sparkle", tone: "pending" },
+  { value: "", label: "All", countKey: "all", tone: "src-all" },
+  { value: "cl", label: "Parv", countKey: "cl", tone: "src-cl" },
+  { value: "cafe", label: "Achieve", countKey: "cafe", tone: "src-cafe" },
+  { value: "lr", label: "Let's Run", countKey: "lr", tone: "src-lr" },
+  { value: "creator", label: "City Lifestyle", countKey: "creator", tone: "src-creator" },
+  { value: "sparkle", label: "Sparkle", countKey: "sparkle", tone: "src-sparkle" },
 ];
 const SOURCE_LABEL = { cl: "Parv", lr: "Let's Run", cafe: "Achieve", creator: "City Lifestyle", sparkle: "Sparkle" };
 
