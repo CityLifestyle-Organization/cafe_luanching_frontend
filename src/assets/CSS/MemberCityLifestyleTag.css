@@ -1,0 +1,9 @@
+/* City Lifestyle colour (tag "creator"): Contact Book "Source" column + source tab dot. */
+.memberPage__tag--creator {
+  background: #e4edff;
+  color: #2457c5;
+}
+
+.contactPage__statusTab--clife::before {
+  background: #2f6fed;
+}

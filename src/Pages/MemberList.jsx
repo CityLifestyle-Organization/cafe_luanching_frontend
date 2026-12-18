@@ -26,6 +26,7 @@ import EditMemberModal from "../Components/EditMemberModal";
 import MultiSelect from "../Components/MultiSelect";
 import { ContactPerson, InstagramLink } from "../Components/ContactAvatar";
 import "../assets/CSS/MemberSparkleTag.css";
+import "../assets/CSS/MemberCityLifestyleTag.css";
 import BlockedBadge from "../Components/BlockedBadge";
 
 import {
