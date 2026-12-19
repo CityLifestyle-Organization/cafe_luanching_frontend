@@ -1,0 +1,63 @@
+/* Header "Download APK" button - uses the panel's own accent colour. */
+.apkDownloadButton {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--admin-accent, #4a90c2);
+  background: transparent;
+  color: var(--admin-accent, #4a90c2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.apkDownloadButton svg {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.apkDownloadButton:hover {
+  background: var(--admin-accent, #4a90c2);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.apkDownloadButton:active {
+  transform: scale(0.98);
+}
+
+/* Small screens: icon only, so the header never overflows. */
+@media (max-width: 767px) {
+  .apkDownloadButton {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .apkDownloadButton span {
+    display: none;
+  }
+}
+
+/* Public home page (dark header): white outline button next to "Contact Us". */
+.cl-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cl-home .apkDownloadButton {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.cl-home .apkDownloadButton:hover {
+  background: #fff;
+  color: #111;
+}

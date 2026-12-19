@@ -1,6 +1,7 @@
 import { HiOutlineMenu, HiOutlineLogout } from "react-icons/hi";
 import { LuScanQrCode } from "react-icons/lu";
 import "../assets/CSS/Header.css";
+import ApkDownloadButton from "./ApkDownloadButton";
 import QRScannerModal from "./QRScanner/QRScannerModal";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -110,8 +111,8 @@ export default function Header({ title = "Dashboard" }) {
     // Clear local auth state
     dispatch(clearAuth());
 
-    // Navigate without page refresh
-    navigate("/", { replace: true });
+    // After logout go straight to the login page (not the home page)
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -145,6 +146,9 @@ export default function Header({ title = "Dashboard" }) {
               <span>Scan QR</span>
             </button>
           )}
+
+          {/* Download the Android app */}
+          <ApkDownloadButton />
 
           {/* Logout */}
           <button
