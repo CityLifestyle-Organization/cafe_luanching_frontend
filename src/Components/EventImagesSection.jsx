@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { FaImage } from "react-icons/fa";
 
 import GuestPass from "./GuestPass";
 import { showError } from "../utilits/toast";
+import "../assets/CSS/PassModal.css";
 
 // The optional pictures of an event: only the logos can be changed.
 export const EVENT_IMAGE_KEYS = ["passLogo", "rsvpLogo"];
@@ -168,11 +170,49 @@ function PassPreview({ value, existing }) {
     event: { title: "Event", passLogo },
   };
 
+  return <GuestPass previewData={sample} />;
+}
+
+// "View Pass" button: opens the pass preview in a popup.
+function ViewPass({ value, existing }) {
+  const [open, setOpen] = useState(false);
+
+  // Esc closes the pass popup.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <div style={{ flex: "0 0 auto", width: 260, maxWidth: "100%" }}>
-      <strong>Pass preview</strong>
-      <GuestPass previewData={sample} />
-    </div>
+    <>
+      <button type="button" className="passModal__open" onClick={() => setOpen(true)}>
+        View Pass
+      </button>
+
+      {open &&
+        createPortal(
+          <div className="passModal" onClick={() => setOpen(false)}>
+            <div
+              className="passModal__box"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Pass preview"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="passModal__head">
+                <strong>Pass preview</strong>
+                <button type="button" className="passModal__close" aria-label="Close" onClick={() => setOpen(false)}>
+                  &times;
+                </button>
+              </div>
+              <PassPreview value={value} existing={existing} />
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
   );
 }
 
@@ -204,7 +244,7 @@ export default function EventImagesSection({ value = {}, existing = {}, onChange
               />
             ))}
           </div>
-          {group.title === "Guest pass" && <PassPreview value={value} existing={existing} />}
+          {group.title === "Guest pass" && <ViewPass value={value} existing={existing} />}
           </div>
         </div>
       ))}

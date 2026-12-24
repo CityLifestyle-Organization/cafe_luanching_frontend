@@ -1,5 +1,4 @@
 import "../assets/CSS/Home.css";
-import ApkDownloadButton from "../Components/ApkDownloadButton";
 import cityLifestyleLogo from "../assets/images/run/city-lifestyle-white.png";
 
 const IMG = "/assets/images/city-lifestyle";
@@ -19,14 +18,11 @@ export default function Home() {
             <img src={cityLifestyleLogo} alt="City Lifestyle" />
           </a>
 
-          <div className="cl-header-actions">
-            <ApkDownloadButton />
-            <a target="_blank" rel="noreferrer" href="https://wa.me/919173351269">
-              <button className="cl-cta cl-reveal" style={{ "--delay": ".1s" }}>
-                Contact Us
-              </button>
-            </a>
-          </div>
+          <a target="_blank" rel="noreferrer" href="https://wa.me/919173351269">
+            <button className="cl-cta cl-reveal" style={{ "--delay": ".1s" }}>
+              Contact Us
+            </button>
+          </a>
         </div>
       </header>
 
