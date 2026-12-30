@@ -52,3 +52,5 @@
 .srcTab.srcTab--creator::before { background: #2f6fed; }
 .srcTab.srcTab--sparkle::before { background: #8b4fd8; }
 .srcTab.srcTab--on::before      { background: #ffffff; }
+
+.memberPage__tag.memberPage__tag--event { background: #e0f4f4; color: #0f6b6b; }

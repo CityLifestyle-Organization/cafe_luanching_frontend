@@ -33,6 +33,7 @@ import {
   getAllMembersApi,
   getMemberProfessionsApi,
   getMemberReferencesApi,
+  getMemberEventTagsApi,
   deleteMemberApi,
   bulkDeleteMembersApi,
   exportMembersApi,
@@ -102,6 +103,8 @@ export default function MemberList() {
   const [search, setSearch] = useState("");
   const [professionFilter, setProfessionFilter] = useState("");
   const [referenceFilter, setReferenceFilter] = useState([]);
+  const [eventTagFilter, setEventTagFilter] = useState([]);
+  const [eventTags, setEventTags] = useState([]);
   const [movedFilter, setMovedFilter] = useState("");
   const [sourceFilter, setSourceFilter] = useState("");
   const [connected, setConnected] = useState({});
@@ -143,6 +146,7 @@ export default function MemberList() {
         (references.length > 0 && referenceFilter.length >= references.length)
           ? undefined
           : referenceFilter.join("|"),
+      eventTag: eventTagFilter.length ? eventTagFilter.join("|~|") : undefined,
       moved: movedFilter || undefined,
       source: sourceFilter || undefined,
       fixType: movedFilter === "needsFix" && fixType ? fixType : undefined,
@@ -151,7 +155,7 @@ export default function MemberList() {
       // Default entry = no eventId: every running event counts.
       eventId: selectedEventId || undefined,
     }),
-    [search, professionFilter, referenceFilter, references, movedFilter, sourceFilter, fixType, selectedEventId]
+    [search, professionFilter, referenceFilter, references, eventTagFilter, movedFilter, sourceFilter, fixType, selectedEventId]
   );
 
   // Debounced search box.
@@ -165,10 +169,12 @@ export default function MemberList() {
 
   const loadFilterOptions = useCallback(async () => {
     try {
-      const [prof, refs] = await Promise.all([
+      const [prof, refs, tags] = await Promise.all([
         getMemberProfessionsApi(),
         getMemberReferencesApi(),
+        getMemberEventTagsApi(),
       ]);
+      setEventTags(tags?.data || []);
       setProfessions(prof?.data || []);
       setReferences(refs?.data || []);
     } catch {
@@ -579,6 +585,23 @@ export default function MemberList() {
             </span>
           );
         },
+      },
+      {
+        key: "eventTags",
+        label: "Event Tags",
+        sortable: false,
+        render: (m) =>
+          m.eventTags?.length ? (
+            <span className="memberPage__tags">
+              {m.eventTags.map((t) => (
+                <span key={t} className="memberPage__tag memberPage__tag--event">
+                  {t}
+                </span>
+              ))}
+            </span>
+          ) : (
+            "-"
+          ),
       },
       {
         key: "memberStatus",
@@ -1116,6 +1139,17 @@ export default function MemberList() {
             placeholder="All References"
             searchPlaceholder="Search reference..."
             options={referenceOptions}
+          />
+
+          <MultiSelect
+            value={eventTagFilter}
+            onChange={(next) => {
+              setEventTagFilter(next);
+              setCurrentPage(1);
+            }}
+            placeholder="All Event Tags"
+            searchPlaceholder="Search event tag..."
+            options={eventTags.map((t) => ({ value: t, label: t }))}
           />
         </div>
 

@@ -101,3 +101,7 @@ export const exportMembersCsvApi = async (params, fileName = "contact-book.csv")
 
   saveBlob(new Blob([response.data], { type: "text/csv;charset=utf-8" }), fileName);
 };
+export const getMemberEventTagsApi = async () => {
+  const response = await api.get("/members/event-tags");
+  return response.data;
+};
