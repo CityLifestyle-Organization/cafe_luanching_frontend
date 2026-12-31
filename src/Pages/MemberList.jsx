@@ -730,7 +730,7 @@ export default function MemberList() {
         render: (m) => m.city || "-",
       }),
       { key: "state", label: "State", sortable: false, render: (m) => m.state || "-" },
-      { key: "source", label: "Source", sortable: false, render: (m) => m.source || "-" },
+      { key: "source", label: "Source Note", sortable: false, render: (m) => m.source || "-" },
       {
         key: "remark",
         label: "Remark",
